@@ -483,5 +483,248 @@
         "status": "caught"
       }
     ]
-  }
+  },
+  "contracts": {
+    "cases": 8,
+    "caught": 32,
+    "survived": 15,
+    "results": [
+      {
+        "case": "billing-total",
+        "mutation": "number:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:2",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:3",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:4",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:2",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:3",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:4",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:1",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "unknown-question",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      }
+    ]
+  },
+  "updated_revision": "2d92cae66b3f5d1099ccd4c10495ac28f1d5ae15"
 }

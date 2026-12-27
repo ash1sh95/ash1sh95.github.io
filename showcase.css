@@ -456,6 +456,10 @@ img.stack {
   margin-top: 24px;
   font-size: 16px;
 }
+.bench .switch button {
+  padding: 8px;
+  font-size: 14px;
+}
 .legend {
   display: flex;
   gap: 20px;

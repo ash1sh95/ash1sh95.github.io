@@ -131,7 +131,7 @@
             <p class="lead">What mistakes will an agent test let through?</p>
             <p>
               I changed one number or tool call at a time across eight offline
-              Databricks Agent Kit examples. Both scorers accepted all eight
+              Databricks Agent Kit examples. All three scorers accepted all eight
               original answers.
             </p>
             <div class="links">
@@ -158,6 +158,7 @@
               ><button data-rule="exact_route" aria-pressed="false">
                 Exact route
               </button>
+              <button data-rule="contracts" aria-pressed="false">+ Billing</button>
             </div>
           </div>
           <div>
@@ -210,7 +211,7 @@
         <h2>What changed?</h2>
         <div>
           <p>
-            The kit checks for words and expected tools. The stricter check also
+            The original kit checked words and expected tools. The stricter check also
             compares totals and counts with the sample CSVs and requires the
             exact tool sequence, including no call when a question falls outside
             the agent’s scope.

@@ -10,7 +10,7 @@ Use Node 22.13+ and run `npm ci`, then `npm run dev`. Use `npm run build` and `n
 
 ## Evidence and reproducibility
 
-- `study.json`: paired results copied from the [EvalMutant study](https://github.com/ash1sh95/evalmutant/blob/main/docs/study.md). It uses a pinned revision of the Databricks Agent Kit with a deterministic mock model and synthetic data.
+- `study.json`: original, exact-route and updated invoice results from the [EvalMutant study](https://github.com/ash1sh95/evalmutant/blob/main/docs/study.md). The two kit revisions use synthetic data and the same ordered probes.
 - `replay.json`: three separate illustrative edits. Follow the commands in [research/replay.py](research/replay.py) to regenerate this file.
 - The policy lab is a browser simulation, not a backend or a live company service.
 - Project images are conceptual illustrations, not screenshots of production hardware.

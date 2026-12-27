@@ -139,8 +139,10 @@ if (document.querySelector(".evaluation")) {
         report.caught + " of " + report.results.length + " caught";
       document.querySelector("#finding").textContent =
         rule === "original"
-          ? "The kit checks for required words and tool names. Repeating a required call still passes."
-          : "Checking the exact tool sequence catches 15 more changes. It still misses 23 numeric edits.";
+          ? "The original kit checked for required words and tool names. Repeated calls still passed."
+          : rule === "exact_route"
+            ? "Checking the exact tool sequence catches 15 more changes. It still misses 23 numeric edits."
+            : "The updated kit also checks invoice amounts in cents. It catches eight more edits, but 15 numeric changes still pass.";
       rules.forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.rule === rule)),
       );
