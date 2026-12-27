@@ -1,4 +1,3 @@
-import photo from "./src/assets/img/Ashish_Photo.jpg?inline";
 const c = document.querySelector("canvas");
 if (c) {
   const ctx = c.getContext("2d"),
@@ -114,5 +113,5 @@ if (c) {
         }),
     );
   };
-  src.src = photo;
+  src.src = document.querySelector(".art img").src;
 }

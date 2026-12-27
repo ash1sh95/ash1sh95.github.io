@@ -20,7 +20,7 @@
     />
     <meta
       property="og:image"
-      content="https://ash1sh95.github.io/og-image.png"
+      content="https://ash1sh95.github.io/og-image.png?v=3"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -32,14 +32,14 @@
     />
     <meta
       name="twitter:image"
-      content="https://ash1sh95.github.io/og-image.png"
+      content="https://ash1sh95.github.io/og-image.png?v=3"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ashish Arun",
-        "jobTitle": "Technical Principal, Data & AI",
+        "jobTitle": "Technical Principal, Data & AI Enablement",
         "worksFor": { "@type": "Organization", "name": "GM Financial" },
         "address": {
           "@type": "PostalAddress",
@@ -55,6 +55,8 @@
         "knowsAbout": [
           "Databricks",
           "Unity Catalog",
+          "Data and AI architecture",
+          "Platform feature enablement",
           "Agent governance",
           "LLM evaluation",
           "DSPy",
@@ -71,6 +73,7 @@
     <script type="module" src="./folio.js"></script>
   </head>
   <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <a class="brand" href="./index.html"
         ><svg class="buddy" aria-hidden="true" viewBox="0 0 14 13">
@@ -81,7 +84,8 @@
           <path class="eyes" fill="#1b1c19" d="M4 5h2v2H4zm4 0h2v2H8z" /></svg
         >Ashish Arun</a
       >
-      <nav id="nav">
+      <nav id="nav" aria-label="Main">
+        <a href="./platform.html">Architecture</a>
         <a href="./work.html">Work</a
         ><a href="./open-source.html">Open source</a
         ><a aria-current="page" href="./lab.html">Lab</a
@@ -117,10 +121,9 @@
         </svg>
       </button>
     </header>
-    <main class="wrap">
+    <main id="main" tabindex="-1" class="wrap">
       <section class="page">
         <div>
-          <div class="kicker">Interactive lab</div>
           <h1>Should the agent act<span class="orange">?</span></h1>
           <p class="lead">
             Pick a tool call and follow the decision. This browser simulation
@@ -130,7 +133,7 @@
       </section>
       <section class="lab">
         <div>
-          <h3>Propose a tool call</h3>
+          <h2 class="call-heading">Propose a tool call</h2>
           <div class="calls">
             <button data-call="0">
               Read regional totals<svg

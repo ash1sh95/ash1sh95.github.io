@@ -30,7 +30,7 @@ if (gallery) {
     const count = full || innerWidth <= 660 ? 1 : innerWidth <= 980 ? 2 : 3;
     const ordered = slides.slice(current).concat(slides.slice(0, current));
     ordered.forEach((slide, i) => {
-      rail.append(slide);
+      if (rail.children[i] !== slide) rail.insertBefore(slide, rail.children[i]);
       slide.inert = i >= count;
       slide.setAttribute("aria-hidden", String(i >= count));
       if (animate && !reduced.matches && i < count)
@@ -42,6 +42,7 @@ if (gallery) {
           { duration: 320, easing: "ease-out" },
         );
     });
+    if (full && animate) history.replaceState(null, "", "#" + slides[current].classList[1]);
     gallery.querySelector("output").textContent =
       "0" + (current + 1) + " / 0" + total;
     thumbs.forEach((b, i) =>
@@ -140,6 +141,16 @@ if (document.querySelector(".evaluation")) {
       data.original.results.forEach((r, i) => {
         if (r.mutation.split(":")[0] !== op) return;
         const button = document.createElement("button");
+        button.onkeydown = (event) => {
+          const pos = points.findIndex((point) => point.i === i);
+          const moves = { ArrowRight: pos + 1, ArrowLeft: pos - 1, Home: 0, End: points.length - 1 };
+          if (!Object.hasOwn(moves, event.key)) return;
+          event.preventDefault();
+          const next = points[(moves[event.key] + points.length) % points.length];
+          selected = next.i;
+          draw();
+          next.button.focus();
+        };
         button.onclick = () => {
           selected = i;
           draw();
@@ -167,6 +178,7 @@ if (document.querySelector(".evaluation")) {
           caught = result.status === "caught";
         button.textContent = caught ? "✓" : "○";
         button.classList.toggle("caught", caught);
+        button.tabIndex = i === selected ? 0 : -1;
         button.setAttribute("aria-pressed", String(i === selected));
         button.setAttribute(
           "aria-label",

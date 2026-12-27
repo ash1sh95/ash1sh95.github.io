@@ -1,3 +1,20 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  padding: 14px;
+  background: var(--ink);
+  color: white;
+  transform: translateY(-150%);
+}
+.skip:focus { transform: none; }
 :root {
   --paper: #f8f7f2;
   --ink: #191a17;
@@ -116,9 +133,10 @@ nav {
   letter-spacing: -0.35px;
 }
 nav a:hover,
-.social a:hover,
+.social a:not(.btn):hover,
 .next:hover,
 h3 a:hover,
+.caption h2 a:hover,
 .inline:hover,
 footer a:hover,
 .line:hover {
@@ -214,8 +232,9 @@ h1,
 h2,
 h3,
 .headline {
-  font-weight: 600;
-  letter-spacing: -0.066em;
+  font-family: Manrope, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.04em;
   line-height: 1.01;
   text-wrap: balance;
 }
@@ -352,9 +371,9 @@ h2 {
   font-size: clamp(42px, 5vw, 80px);
   margin-bottom: 26px;
 }
-h3 {
+h3, .call-heading {
   font-size: clamp(25px, 2.6vw, 44px);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   line-height: 1.12;
 }
 .next {
@@ -485,8 +504,8 @@ footer a:hover {
     position: absolute;
     display: grid;
     top: 100%;
-    left: -7%;
-    width: 114%;
+    left: calc(50% - 50vw);
+    width: 100vw;
     background: var(--paper);
     padding: 20px 6% 35px;
     gap: 0;

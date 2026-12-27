@@ -45,7 +45,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ashish Arun",
-        "jobTitle": "Technical Principal, Data & AI",
+        "jobTitle": "Technical Principal, Data & AI Enablement",
         "worksFor": { "@type": "Organization", "name": "GM Financial" },
         "address": {
           "@type": "PostalAddress",
@@ -61,6 +61,8 @@
         "knowsAbout": [
           "Databricks",
           "Unity Catalog",
+          "Data and AI architecture",
+          "Platform feature enablement",
           "Agent governance",
           "LLM evaluation",
           "DSPy",
@@ -77,6 +79,7 @@
     <script type="module" src="./folio.js"></script>
   </head>
   <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <a class="brand" href="./index.html"
         ><svg class="buddy" aria-hidden="true" viewBox="0 0 14 13">
@@ -87,7 +90,8 @@
           <path class="eyes" fill="#1b1c19" d="M4 5h2v2H4zm4 0h2v2H8z" /></svg
         >Ashish Arun</a
       >
-      <nav id="nav">
+      <nav id="nav" aria-label="Main">
+        <a href="./platform.html">Architecture</a>
         <a aria-current="page" href="./work.html">Work</a
         ><a href="./open-source.html">Open source</a><a href="./lab.html">Lab</a
         ><a href="./about.html">About</a
@@ -122,7 +126,7 @@
         </svg>
       </button>
     </header>
-    <main class="wrap sf-story">
+    <main id="main" tabindex="-1" class="wrap sf-story">
       <section class="sf-top">
         <div>
           <a class="inline" href="./work.html#stagefit">← Selected work</a>
@@ -229,6 +233,18 @@
           Median stage time over four measured runs per setting, on one machine.
           These are local task slots, not cloud workers. The estimate helps
           choose an experiment, not forecast an invoice.
+        </p>
+        <h2>Testing a change in Spark</h2>
+        <p>
+          In a separate local benchmark, I joined three million generated rows
+          to a table with 10,000 keys. Switching from a sort-merge join to a
+          broadcast join reduced runtime by 63.5% at the median of paired runs.
+          That result applies to this dataset, not a cloud cluster.
+        </p>
+        <p>
+          The reverse change was slower. Comparing the broadcast plan with
+          itself was inconclusive. A rewrite that added one to each sum still
+          returned 32 rows, but failed the value check before timing began.
         </p>
         <div class="links">
           <a class="inline" href="https://github.com/ash1sh95/databricks-insight-agent/tree/main/stagefit_lab">Test a SQL rewrite with Stagefit Lab ↗</a>

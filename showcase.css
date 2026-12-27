@@ -78,9 +78,9 @@
   padding: 0;
 }
 .intro h1 {
-  font-size: clamp(72px, 8.35vw, 136px);
+  font-size: clamp(64px, 7.65vw, 96px);
   line-height: 0.97;
-  letter-spacing: -0.082em;
+  letter-spacing: -0.04em;
 }
 .intro .role {
   font-size: clamp(22px, 2vw, 35px);
@@ -116,14 +116,14 @@
 .thumbs,
 .thumbs button,
 .links,
-.caption h3 a,
+.caption :is(h2, h3) a,
 .judges,
 .judges > div {
   display: flex;
   align-items: center;
 }
 .deckhead,
-.caption h3 a,
+.caption :is(h2, h3) a,
 .judges > div {
   justify-content: space-between;
 }
@@ -192,11 +192,11 @@
 .project:hover .artlink img {
   transform: scale(1.035);
 }
-.caption h3 {
+.caption :is(h2, h3) {
   font-size: clamp(22px, 1.9vw, 34px);
   margin: 20px 0 7px;
 }
-.caption h3 a {
+.caption :is(h2, h3) a {
   gap: 8px;
 }
 .compact .caption svg {
@@ -224,7 +224,7 @@
 .large .caption {
   padding: 4vw;
 }
-.large .caption h3 {
+.large .caption :is(h2, h3) {
   font-size: clamp(46px, 5vw, 90px);
   line-height: 0.97;
   margin: 0 0 20px;
@@ -355,7 +355,7 @@ img.stack {
   .large .project:not([aria-hidden="true"]) {
     grid-template-columns: 49% 51%;
   }
-  .large .caption h3 {
+  .large .caption :is(h2, h3) {
     font-size: 42px;
   }
   .art {
@@ -369,7 +369,7 @@ img.stack {
     width: 80px;
   }
   .intro h1 {
-    font-size: 8.9vw;
+    font-size: 8vw;
   }
 }
 @media (max-width: 760px) {
@@ -388,7 +388,7 @@ img.stack {
     margin-top: -2px;
   }
   .intro h1 {
-    font-size: min(15vw, 84px);
+    font-size: min(13.6vw, 84px);
   }
   .intro .role {
     font-size: clamp(20px, 4.5vw, 25px);
@@ -431,7 +431,7 @@ img.stack {
   .large .caption {
     padding: 23px 0 0;
   }
-  .large .caption h3 {
+  .large .caption :is(h2, h3) {
     font-size: 36px;
     margin-bottom: 12px;
   }
@@ -486,6 +486,13 @@ img.stack {
     width: 34px;
     height: 34px;
   }
+}
+.menu, .switch button, .social a { min-height: 44px; }
+.controls button { min-width: 44px; min-height: 44px; }
+.caption h2 { overflow-wrap: anywhere; }
+@media (min-width: 761px) and (max-width: 940px) {
+  header nav { gap: 15px; font-size: 14px; }
+  header .topcontact { padding: 0 10px; gap: 6px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project:hover .artlink img {

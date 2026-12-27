@@ -16,6 +16,9 @@ const pages = readdirSync("dist").filter((path) => path.endsWith(".html"));
 assert.ok(pages.includes("evaluation.html") && pages.includes("resume.html"));
 for (const page of pages) {
   const html = readFileSync(join("dist", page), "utf8");
+  assert.equal((html.match(/<main\b/g) || []).length, 1, page);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, page);
+  if (page !== "resume.html") assert.match(html, /href="\.\/platform\.html"/);
   for (const [, link] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url = new URL(link, "https://ash1sh95.github.io/" + page);
     if (url.origin !== "https://ash1sh95.github.io") continue;

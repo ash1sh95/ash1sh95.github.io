@@ -20,7 +20,13 @@ function toggle(open) {
   nav.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
   menu.firstChild.textContent = open ? "Close " : "Menu ";
+  if (open) nav.querySelector("a").focus({ preventScroll: true });
 }
+function dismiss(e) {
+  if (!nav.contains(e.target) && !menu.contains(e.target) && nav.classList.contains("open")) toggle(false);
+}
+document.addEventListener("focusin", dismiss);
+document.addEventListener("click", dismiss);
 menu.onclick = () => toggle(!nav.classList.contains("open"));
 nav.onclick = () => toggle(false);
 document.addEventListener("keydown", (e) => {
@@ -140,6 +146,7 @@ if (document.querySelector(".lab")) {
             "Approval required",
             "An external recipient is outside the trusted workspace. Approve or reject this simulated send before continuing.",
           );
+          review.querySelector("button").focus({ preventScroll: true });
         }
         if (i === 4)
           show(

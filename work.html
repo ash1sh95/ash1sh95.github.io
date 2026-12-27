@@ -6,7 +6,7 @@
     <title>Selected work | Ashish Arun</title>
     <meta
       name="description"
-      content="A shared GenAI framework at GM Financial, plus independent open-source projects for building and evaluating agents."
+      content="Explore my platform architecture work at GM Financial and independent projects in AI evaluation, Spark performance and open source."
     />
     <meta name="author" content="Ashish Arun" />
     <meta name="theme-color" content="#f8f7f2" />
@@ -16,11 +16,11 @@
     <meta property="og:title" content="Selected work | Ashish Arun" />
     <meta
       property="og:description"
-      content="A shared GenAI framework at GM Financial, plus independent open-source projects for building and evaluating agents."
+      content="Explore my platform architecture work at GM Financial and independent projects in AI evaluation, Spark performance and open source."
     />
     <meta
       property="og:image"
-      content="https://ash1sh95.github.io/og-image.png"
+      content="https://ash1sh95.github.io/og-image.png?v=3"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -28,18 +28,18 @@
     <meta name="twitter:title" content="Selected work | Ashish Arun" />
     <meta
       name="twitter:description"
-      content="A shared GenAI framework at GM Financial, plus independent open-source projects for building and evaluating agents."
+      content="Explore my platform architecture work at GM Financial and independent projects in AI evaluation, Spark performance and open source."
     />
     <meta
       name="twitter:image"
-      content="https://ash1sh95.github.io/og-image.png"
+      content="https://ash1sh95.github.io/og-image.png?v=3"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ashish Arun",
-        "jobTitle": "Technical Principal, Data & AI",
+        "jobTitle": "Technical Principal, Data & AI Enablement",
         "worksFor": { "@type": "Organization", "name": "GM Financial" },
         "address": {
           "@type": "PostalAddress",
@@ -55,6 +55,8 @@
         "knowsAbout": [
           "Databricks",
           "Unity Catalog",
+          "Data and AI architecture",
+          "Platform feature enablement",
           "Agent governance",
           "LLM evaluation",
           "DSPy",
@@ -71,6 +73,7 @@
     <script type="module" src="./folio.js"></script>
   </head>
   <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <a class="brand" href="./index.html"
         ><svg class="buddy" aria-hidden="true" viewBox="0 0 14 13">
@@ -81,7 +84,8 @@
           <path class="eyes" fill="#1b1c19" d="M4 5h2v2H4zm4 0h2v2H8z" /></svg
         >Ashish Arun</a
       >
-      <nav id="nav">
+      <nav id="nav" aria-label="Main">
+        <a href="./platform.html">Architecture</a>
         <a aria-current="page" href="./work.html">Work</a
         ><a href="./open-source.html">Open source</a><a href="./lab.html">Lab</a
         ><a href="./about.html">About</a
@@ -116,7 +120,7 @@
         </svg>
       </button>
     </header>
-    <main class="wrap">
+    <main id="main" tabindex="-1" class="wrap">
       <section
         class="deck large"
         id="work"
@@ -159,9 +163,51 @@
         </div>
         <div class="rail">
           <article
-            class="project mutant"
-            aria-label="1 of 6: EvalMutant"
+            class="project framework"
+            aria-label="1 of 6: GenAI Framework"
             data-index="0"
+          >
+            <a
+              class="artlink"
+              href="./platform.html"
+              aria-label="Read the case study"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/framework.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h2><a href="./platform.html">GenAI Framework</a></h2>
+              <div class="sub">GM Financial · 40% less time to launch</div>
+              <p>
+                I designed a shared framework for three product teams. Each team
+                defines quality for its use case; the platform handles access, evaluation and deployment.
+              </p>
+              <div class="links">
+                <a class="btn" href="./platform.html"
+                  >Read the case study
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </div>
+          </article>
+          <article
+            class="project mutant"
+            aria-label="2 of 6: EvalMutant"
+            data-index="1"
           >
             <a
               class="artlink"
@@ -176,7 +222,7 @@
                 height="825"
             /></a>
             <div class="caption">
-              <h3><a href="./evaluation.html#study">EvalMutant</a></h3>
+              <h2><a href="./evaluation.html#study">EvalMutant</a></h2>
               <div class="sub">Python · Spark SQL · Unity Catalog</div>
               <p>
                 I compared 110 tool defaults with Spark SQL. One precision bug
@@ -203,94 +249,9 @@
             </div>
           </article>
           <article
-            class="project stagefit"
-            aria-label="2 of 6: Stagefit"
-            data-index="1"
-          >
-            <a
-              class="artlink"
-              href="./stagefit-story.html"
-              aria-label="View case study"
-              tabindex="-1"
-              ><img
-                draggable="false"
-                src="./showcase/stagefit.webp"
-                alt=""
-                width="1100"
-                height="825"
-            /></a>
-            <div class="caption">
-              <h3><a href="./stagefit-story.html">Stagefit</a></h3>
-              <div class="sub">Apache Spark · Chrome extension</div>
-              <p>
-                Compare 12 worker counts on one Spark event log. I built a local
-                replay tool to help engineers choose what to test next.
-              </p>
-              <div class="links">
-                <a class="btn" href="./stagefit-story.html"
-                  >View case study
-                  <svg
-                    class="ico"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
-                ><a class="inline" href="./stagefit/#demo">Try demo →</a>
-              </div>
-            </div>
-          </article>
-          <article
-            class="project gate"
-            aria-label="3 of 6: Agent Control Plane"
-            data-index="2"
-          >
-            <a
-              class="artlink"
-              href="./lab.html"
-              aria-label="Try the gate"
-              tabindex="-1"
-              ><img
-                draggable="false"
-                src="./showcase/gate.webp"
-                alt=""
-                width="1100"
-                height="825"
-            /></a>
-            <div class="caption">
-              <h3><a href="./lab.html">Agent Control Plane</a></h3>
-              <div class="sub">17 policy cases · Python</div>
-              <p>Decide whether an agent can act before it calls a tool.</p>
-              <div class="links">
-                <a class="btn" href="./lab.html"
-                  >Try the gate
-                  <svg
-                    class="ico"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
-                ><a
-                  class="inline"
-                  href="https://github.com/ash1sh95/agent-control-plane"
-                  >Source ↗</a
-                >
-              </div>
-            </div>
-          </article>
-          <article
             class="project unity"
-            aria-label="4 of 6: Unity Catalog"
-            data-index="3"
+            aria-label="3 of 6: Unity Catalog"
+            data-index="2"
           >
             <a
               class="artlink"
@@ -305,7 +266,7 @@
                 height="825"
             /></a>
             <div class="caption">
-              <h3><a href="./open-source.html">Unity Catalog</a></h3>
+              <h2><a href="./open-source.html">Unity Catalog</a></h2>
               <div class="sub">5 merged fixes · Open source</div>
               <p>
                 A one-hour lookback became 47 hours. I traced the error from
@@ -334,32 +295,32 @@
             </div>
           </article>
           <article
-            class="project framework"
-            aria-label="5 of 6: GenAI Framework"
-            data-index="4"
+            class="project stagefit"
+            aria-label="4 of 6: Stagefit"
+            data-index="3"
           >
             <a
               class="artlink"
-              href="./platform.html"
-              aria-label="Read the case study"
+              href="./stagefit-story.html"
+              aria-label="View case study"
               tabindex="-1"
               ><img
                 draggable="false"
-                src="./showcase/framework.webp"
+                src="./showcase/stagefit.webp"
                 alt=""
                 width="1100"
                 height="825"
             /></a>
             <div class="caption">
-              <h3><a href="./platform.html">GenAI Framework</a></h3>
-              <div class="sub">40% less time to launch · GM Financial</div>
+              <h2><a href="./stagefit-story.html">Stagefit</a></h2>
+              <div class="sub">Apache Spark · Chrome extension</div>
               <p>
-                Three product teams share evaluation, access and deployment
-                standards.
+                Compare 12 worker counts on one Spark event log. I built a local
+                replay tool to help engineers choose what to test next.
               </p>
               <div class="links">
-                <a class="btn" href="./platform.html"
-                  >Read the case study
+                <a class="btn" href="./stagefit-story.html"
+                  >View case study
                   <svg
                     class="ico"
                     aria-hidden="true"
@@ -370,8 +331,51 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   >
-                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-                ></a>
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a class="inline" href="./stagefit/#demo">Try demo →</a>
+              </div>
+            </div>
+          </article>
+          <article
+            class="project gate"
+            aria-label="5 of 6: Agent Control Plane"
+            data-index="4"
+          >
+            <a
+              class="artlink"
+              href="./lab.html"
+              aria-label="Try the gate"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/gate.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h2><a href="./lab.html">Agent Control Plane</a></h2>
+              <div class="sub">17 policy cases · Python</div>
+              <p>Decide whether an agent can act before it calls a tool.</p>
+              <div class="links">
+                <a class="btn" href="./lab.html"
+                  >Try the gate
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a
+                  class="inline"
+                  href="https://github.com/ash1sh95/agent-control-plane"
+                  >Source ↗</a
+                >
               </div>
             </div>
           </article>
@@ -393,9 +397,9 @@
                 height="825"
             /></a>
             <div class="caption">
-              <h3>
+              <h2>
                 <a href="./evaluation.html#examples">Databricks Agent Kit</a>
-              </h3>
+              </h2>
               <div class="sub">Offline evaluation · MLflow</div>
               <p>
                 Three deliberately wrong outputs pass a basic test. See what
@@ -425,18 +429,18 @@
           </article>
         </div>
         <div class="thumbs">
-          <button data-goto="0" aria-label="Show EvalMutant">
+          <button data-goto="0" aria-label="Show GenAI Framework">
+            <img src="./showcase/framework.webp" alt="" />GenAI Framework</button>
+          <button data-goto="1" aria-label="Show EvalMutant">
             <img src="./showcase/mutant.webp" alt="" />EvalMutant
           </button>
-          <button data-goto="1" aria-label="Show Stagefit">
-            <img src="./showcase/stagefit.webp" alt="" />Stagefit</button
-          ><button data-goto="2" aria-label="Show Agent Control Plane">
-            <img src="./showcase/gate.webp" alt="" />Agent Control Plane</button
-          ><button data-goto="3" aria-label="Show Unity Catalog">
-            <img src="./showcase/unity.webp" alt="" />Unity Catalog</button
-          ><button data-goto="4" aria-label="Show GenAI Framework">
-            <img src="./showcase/framework.webp" alt="" />GenAI Framework</button
-          ><button data-goto="5" aria-label="Show Databricks Agent Kit">
+          <button data-goto="2" aria-label="Show Unity Catalog">
+            <img src="./showcase/unity.webp" alt="" />Unity Catalog</button>
+          <button data-goto="3" aria-label="Show Stagefit">
+            <img src="./showcase/stagefit.webp" alt="" />Stagefit</button>
+          <button data-goto="4" aria-label="Show Agent Control Plane">
+            <img src="./showcase/gate.webp" alt="" />Agent Control Plane</button>
+          <button data-goto="5" aria-label="Show Databricks Agent Kit">
             <img src="./showcase/kit.webp" alt="" />Databricks Agent Kit
           </button>
         </div>

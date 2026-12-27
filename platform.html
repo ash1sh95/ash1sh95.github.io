@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>A shared GenAI framework | Ashish Arun</title>
+    <title>Data &amp; AI Strategy and Architecture | Ashish Arun</title>
     <meta
       name="description"
       content="How I brought evaluation, access control and deployment standards together for product teams at GM Financial."
@@ -18,7 +18,7 @@
     />
     <meta
       property="og:title"
-      content="A shared GenAI framework | Ashish Arun"
+      content="Data &amp; AI Strategy and Architecture | Ashish Arun"
     />
     <meta
       property="og:description"
@@ -26,14 +26,14 @@
     />
     <meta
       property="og:image"
-      content="https://ash1sh95.github.io/og-image.png"
+      content="https://ash1sh95.github.io/og-image.png?v=3"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="A shared GenAI framework | Ashish Arun"
+      content="Data &amp; AI Strategy and Architecture | Ashish Arun"
     />
     <meta
       name="twitter:description"
@@ -41,14 +41,14 @@
     />
     <meta
       name="twitter:image"
-      content="https://ash1sh95.github.io/og-image.png"
+      content="https://ash1sh95.github.io/og-image.png?v=3"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ashish Arun",
-        "jobTitle": "Technical Principal, Data & AI",
+        "jobTitle": "Technical Principal, Data & AI Enablement",
         "worksFor": { "@type": "Organization", "name": "GM Financial" },
         "address": {
           "@type": "PostalAddress",
@@ -64,6 +64,8 @@
         "knowsAbout": [
           "Databricks",
           "Unity Catalog",
+          "Data and AI architecture",
+          "Platform feature enablement",
           "Agent governance",
           "LLM evaluation",
           "DSPy",
@@ -80,6 +82,7 @@
     <script type="module" src="./folio.js"></script>
   </head>
   <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <a class="brand" href="./index.html"
         ><svg class="buddy" aria-hidden="true" viewBox="0 0 14 13">
@@ -90,8 +93,9 @@
           <path class="eyes" fill="#1b1c19" d="M4 5h2v2H4zm4 0h2v2H8z" /></svg
         >Ashish Arun</a
       >
-      <nav id="nav">
-        <a aria-current="page" href="./work.html">Work</a
+      <nav id="nav" aria-label="Main">
+        <a aria-current="page" href="./platform.html">Architecture</a>
+        <a href="./work.html">Work</a
         ><a href="./open-source.html">Open source</a><a href="./lab.html">Lab</a
         ><a href="./about.html">About</a
         ><a class="mobile" href="#contact">Contact</a>
@@ -125,14 +129,13 @@
         </svg>
       </button>
     </header>
-    <main class="wrap">
+    <main id="main" tabindex="-1" class="wrap">
       <section class="page split">
         <div>
-          <div class="kicker">GM Financial</div>
-          <h1>Shared AI infrastructure<span class="orange">.</span></h1>
+          <h1>One platform, three teams<span class="orange">.</span></h1>
           <p class="lead">
-            I designed a GenAI framework that cut time to market for AI features
-            by 40% across three product teams.
+            At GM Financial, I designed a shared GenAI framework that cut
+            time to market for AI features by 40% across three product teams.
           </p>
         </div>
         <img
@@ -142,29 +145,57 @@
         />
       </section>
       <section class="block">
-        <h2>What to share</h2>
+        <h2>How I decide what to adopt</h2>
         <div>
           <p class="lead">
-            Teams define what a good answer looks like. The platform gives them
-            a consistent way to test and ship it.
+            Before recommending a new Databricks capability, I start with
+            three questions.
           </p>
           <article>
-            <h3>Evaluation</h3>
+            <h3>What would it replace?</h3>
+            <p>Compare the new feature with what teams use today. If it adds
+              another dependency, what work or risk does it remove?</p>
+          </article>
+          <article>
+            <h3>Who should own it?</h3>
+            <p>Look for decisions that multiple teams would otherwise make
+              independently. Keep product-specific decisions with the people
+              who understand the consequences of a wrong answer.</p>
+          </article>
+          <article>
+            <h3>What would stop a release?</h3>
+            <p>Define a failure case before choosing a tool. For example,
+              a correct answer can still be unsafe if the system sent it
+              to the wrong recipient.</p>
+          </article>
+        </div>
+      </section>
+      <section class="block">
+        <h2>Inside the GenAI framework</h2>
+        <div>
+          <p class="lead">
+            A single quality score would hide the differences between products.
+            I standardized how teams test and release a feature, while leaving
+            each team in charge of what counts as a good answer.
+          </p>
+          <article>
+            <h3>Share the test process, not the examples</h3>
             <p>
-              I led the comparison that led us to choose DSPy over LangChain for
-              complex agent workflows. Teams can compare changes against
-              examples from their own use case.
+              I led the evaluation of DSPy and LangChain. We chose DSPy for
+              complex agent workflows. Each team supplies examples from its own
+              product so it can compare a proposed change with the current version.
             </p>
           </article>
           <article>
-            <h3>Permissions</h3>
+            <h3>Separate access from approval</h3>
             <p>
-              Unity Catalog functions define which tools an agent can use. A
-              separate policy determines when a person must approve a call.
+              Unity Catalog controls access to functions. Access alone doesn’t
+              tell us whether a particular action should go ahead. A separate
+              policy determines when a person must approve the call.
             </p>
           </article>
           <article>
-            <h3>Deployment</h3>
+            <h3>Make releases repeatable</h3>
             <p>
               I used Terraform to reproduce Azure infrastructure. Databricks
               Model Serving and MLflow connect model deployments to their
