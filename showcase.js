@@ -1,3 +1,19 @@
+const digits = document.querySelector("#digits");
+if (digits) {
+  import("./interval-cases.json").then(({ default: cases }) => {
+    function renderCase() {
+      const row = cases[digits.valueAsNumber - 1];
+      document.querySelector("#places").textContent = digits.value;
+      document.querySelector("#literal").textContent = row.literal;
+      document.querySelector("#spark-value").textContent = row.expected[1] + " µs";
+      document.querySelector("#uc-value").textContent = row.match
+        ? row.actual[1] + " µs · Match"
+        : "Raw SQL text · Mismatch";
+    }
+    digits.oninput = renderCase;
+    renderCase();
+  });
+}
 const gallery = document.querySelector(".deck");
 if (gallery) {
   const rail = gallery.querySelector(".rail"),

@@ -92,13 +92,14 @@
           display: none;
         }
         body {
-          padding:0;line-height:1.22;
+          padding:0;line-height:1.29;
         }
         h1{font-size:24pt}
-        h2{margin:10px 0 4px;padding-bottom:2px;letter-spacing:.1em;font-size:10pt;border-width:1px}
+        h2{margin:13px 0 5px;padding-bottom:2px;letter-spacing:.1em;font-size:10pt;border-width:1px}
         h3{display:inline-block;margin:5px 0 1px;font-size:11pt}
         .when{float:right;margin-top:6px;font-size:9pt}
-        p,li,.meta{font-size:10pt;margin:2px 0}
+        p,li{font-size:10.5pt;margin:3px 0}
+        .meta{font-size:9.5pt;margin:2px 0}
         .role{font-size:13pt;margin:1px 0}
         .meta{margin-bottom:6px}
         ul{margin-top:1px}
@@ -119,13 +120,12 @@
       <a href="https://github.com/ash1sh95">github.com/ash1sh95</a> ·
       <a href="https://www.linkedin.com/in/ashish-a/"
         >linkedin.com/in/ashish-a</a
-      >
+      > · <a href="https://ash1sh95.github.io/">Portfolio</a>
     </p>
     <p>
-      Builds production AI systems on Databricks and Azure, including agents,
-      evaluation systems and policy controls. Founding member of the Databricks
-      Center of Excellence at GM Financial. Architected a GenAI framework used
-      by three product teams. Contributed five merged fixes to Unity Catalog.
+      Data and AI platform engineer focused on production agents, evaluation and governance on Databricks and Azure.
+      Designed a shared GenAI framework that cut time to market by 40% across three product teams.
+      Founding member of GM Financial’s Databricks Center of Excellence.
     </p>
     <h2>Experience</h2>
     <h3>Technical Principal, Data &amp; AI Enablement · GM Financial</h3>
@@ -136,20 +136,17 @@
         functions, Model Serving, and MLflow.
       </li>
       <li>
-        Owns agent governance — judge-before-action policy checks, tool rate
-        limits, human approvals, audit trails.
+        Defines when agents can call tools, when a human must approve an action and how decisions are audited.
       </li>
       <li>
-        Owns GenAI evaluation practices (DSPy + MLflow) gating production
-        releases.
+        Sets evaluation criteria for production releases using DSPy and MLflow.
       </li>
     </ul>
     <h3>Data Engineer III · GM Financial</h3>
     <span class="when">2025</span>
     <ul>
       <li>
-        Architected the GenAI reference framework (evaluation, security, IaC)
-        serving 3+ product teams; AI feature time-to-market cut by 40%.
+        Designed reusable evaluation, security and infrastructure-as-code components for three product teams.
       </li>
       <li>
         Helped establish the Databricks Center of Excellence and train 500+
@@ -161,35 +158,36 @@
       </li>
     </ul>
     <h3>Data Engineer II · GM Financial</h3>
-    <span class="when">2023 — 2025</span>
+    <span class="when">2023 to 2025</span>
     <ul>
       <li>
         Automated Azure provisioning with Terraform and cut NLP inference costs by 30% while maintaining performance.
       </li>
     </ul>
     <h3>Data Engineer I · GM Financial</h3>
-    <span class="when">2022 — 2023</span>
+    <span class="when">2022 to 2023</span>
     <ul>
       <li>
-        Synapse and Databricks ingestion into Adobe Experience Platform; Hive →
-        Unity Catalog migration; deployment time down 40%.
+        Built Synapse and Databricks pipelines for Adobe Experience Platform, helped migrate Hive to Unity Catalog and reduced deployment time by 40%.
       </li>
     </ul>
     <h3>Associate Data Engineer · Snagajob</h3>
-    <span class="when">2021 — 2022</span>
+    <span class="when">2021 to 2022</span>
     <ul>
       <li>
         Built 50+ Kafka pipelines into Snowflake and automated KPI calculations using SnowSQL and JavaScript.
       </li>
     </ul>
-    <h2>Open Source</h2>
+    <h2>Open source and selected projects</h2>
     <ul>
+      <li>
+        <a href="https://github.com/ash1sh95/evalmutant/blob/main/docs/contracts.md"><b>EvalMutant</b></a>: Built a Python CLI to test AI tools against Spark SQL. Compared 110 defaults and traced 27 mismatches to <a href="https://github.com/unitycatalog/unitycatalog/issues/2815">one Unity Catalog precision bug</a>. A local patch resolved all 27.
+      </li>
       <li>
         <b>Unity Catalog</b>: Five merged Python fixes for SQL defaults, including <a href="https://github.com/unitycatalog/unitycatalog/pull/2092">negative intervals (#2092)</a> and binary literals.
       </li>
       <li>
-        <b>databricks-ai-bridge</b> — contributor, LangChain and MCP tooling for
-        Databricks.
+        <a href="https://github.com/ash1sh95/databricks-insight-agent/tree/main/stagefit_lab"><b>Stagefit Lab</b></a>: Built a Spark SQL benchmark that checks output equivalence before comparing latency on paired runs.
       </li>
     </ul>
     <h2>Community</h2>
@@ -202,11 +200,6 @@
         possibility with Databricks.”
       </li>
     </ul>
-    <h2>Selected Projects</h2>
-    <p>
-      <a href="https://github.com/ash1sh95/agent-control-plane">agent-control-plane</a>: policy checks and human approvals for agent tools.
-      <a href="https://github.com/ash1sh95/databricks-agent-kit">databricks-agent-kit</a>: offline agent testing and Databricks deployment. <a href="https://ash1sh95.github.io/work.html">ash1sh95.github.io/work.html</a>
-    </p>
     <h2>Certifications</h2>
     <p>
       Databricks Generative AI Engineer Associate · Data Engineer Associate ·
@@ -215,9 +208,9 @@
     </p>
     <h2>Education</h2>
     <p>
-      <b>M.S. Computer Information Systems</b> — Colorado State University, 2021
+      <b>M.S. Computer Information Systems</b>, Colorado State University, 2021
       · GPA 3.94/4.0<br />
-      <b>B.E. Electronics &amp; Communication</b> — VTU, 2017 · First Class with
+      <b>B.E. Electronics &amp; Communication</b>, VTU, 2017 · First Class with
       Distinction, top 1% of class
     </p>
   </body>

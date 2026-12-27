@@ -492,6 +492,20 @@ img.stack {
     transform: none;
   }
 }
+.precision {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+  gap:clamp(24px,5vw,72px); align-items:center;
+  border-top:1px solid var(--rule); margin-top:52px; padding-top:40px;
+}
+.precision h2,.scorer-title {font-size:clamp(30px,3.7vw,52px); margin-bottom:16px}
+.precision label {display:block; font:15px var(--mono); margin-top:20px}
+.precision input {width:100%;margin:10px 0;accent-color:var(--accent);cursor:pointer}
+.precision .values {background:var(--ink);color:var(--paper);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.precision .values span {font-size:14px;color:#c7c9bc;display:block}
+.precision code {display:block;overflow-wrap:anywhere;font:16px/1.5 var(--mono);margin-top:4px}
+.precision code:not(:last-child){margin-bottom:18px}
+.precision #uc-value {color:#ffab7b}
+.scorer-title {margin-top:64px}
 .evaluation .study h1 {
   margin-bottom: 16px;
 }

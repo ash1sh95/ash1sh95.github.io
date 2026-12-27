@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Agent evaluation replay | Ashish Arun</title>
+    <title>EvalMutant: testing AI tools | Ashish Arun</title>
     <meta
       name="description"
-      content="Replay three controlled failures in a Databricks agent evaluation."
+      content="Replay a Spark SQL discrepancy in Unity Catalog and inspect agent evaluation failures."
     />
     <meta name="author" content="Ashish Arun" />
     <meta name="theme-color" content="#f8f7f2" />
@@ -16,10 +16,10 @@
       property="og:url"
       content="https://ash1sh95.github.io/evaluation.html"
     />
-    <meta property="og:title" content="Agent evaluation replay | Ashish Arun" />
+    <meta property="og:title" content="EvalMutant: testing AI tools | Ashish Arun" />
     <meta
       property="og:description"
-      content="Replay three controlled failures in a Databricks agent evaluation."
+      content="Replay a Spark SQL discrepancy in Unity Catalog and inspect agent evaluation failures."
     />
     <meta
       property="og:image"
@@ -30,11 +30,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Agent evaluation replay | Ashish Arun"
+      content="EvalMutant: testing AI tools | Ashish Arun"
     />
     <meta
       name="twitter:description"
-      content="Replay three controlled failures in a Databricks agent evaluation."
+      content="Replay a Spark SQL discrepancy in Unity Catalog and inspect agent evaluation failures."
     />
     <meta
       name="twitter:image"
@@ -128,23 +128,23 @@
           <div>
             <a class="inline" href="./work.html#mutant">← Selected work</a>
             <h1>EvalMutant<span class="orange">.</span></h1>
-            <p class="lead">What mistakes will an agent test let through?</p>
+            <p class="lead">What does a tool receive when an AI agent leaves out an argument?</p>
             <p>
-              I changed one number or tool call at a time across eight offline
-              Databricks Agent Kit examples. All three scorers accepted all
-              eight original answers.
+              I compared 110 default values in Unity Catalog’s Python client
+              with Spark SQL. In 27 cases, the client returned SQL text instead
+              of a duration. All 27 traced back to one precision limit.
             </p>
             <div class="links">
               <a class="btn" href="https://github.com/ash1sh95/evalmutant"
                 >Get the CLI ↗</a
               ><a
                 class="inline"
-                href="https://github.com/ash1sh95/evalmutant/blob/main/docs/study.md"
-                >Reproduce ↗</a
+                href="https://github.com/unitycatalog/unitycatalog/issues/2815"
+                >Upstream report ↗</a
               ><a
                 class="inline"
-                href="https://github.com/ash1sh95/evalmutant/blob/main/docs/sql.md"
-                >SQL study ↗</a
+                href="https://github.com/ash1sh95/evalmutant/blob/main/docs/contracts.md"
+                >Reproduce ↗</a
               >
             </div>
           </div>
@@ -153,6 +153,22 @@
             alt="One orange piece displaced in a violet cube"
           />
         </div>
+        <section class="precision" aria-labelledby="boundary">
+          <div>
+            <h2 id="boundary">The seventh digit</h2>
+            <p>Move from six to seven fractional digits. Spark discards the extra precision. The Python parser stops recognizing the interval.</p>
+            <label for="digits">Fractional digits: <output for="digits" id="places">7</output></label>
+            <input type="range" min="1" max="9" value="7" id="digits" />
+          </div>
+          <div aria-live="polite" class="values">
+            <span>SQL input</span><code id="literal"></code>
+            <span>Spark 4.0.1</span><code id="spark-value"></code>
+            <span>Unity Catalog · cd78dda</span><code id="uc-value"></code>
+          </div>
+        </section>
+        <p class="note">Replay of nine saved cases, not live compute. My local patch matched Spark in all 110 cases. The upstream report is separate from my five merged fixes.</p>
+        <h2 class="scorer-title">Would the scorer catch it?</h2>
+        <p>In a separate experiment, I changed one number or tool call at a time across eight offline Databricks Agent Kit examples. All three scorers accepted the originals. <a class="inline" href="https://github.com/ash1sh95/evalmutant/blob/main/docs/study.md">Study ↗</a> · <a class="inline" href="https://github.com/ash1sh95/evalmutant/blob/main/docs/sql.md">SQL counterexamples ↗</a></p>
         <section class="bench">
           <div>
             <h2 id="stat">47 changes</h2>
