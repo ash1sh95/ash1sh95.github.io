@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvalMutant | Scorer audit</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f2;color:#1d1d1a;margin:0;font:16px/1.5 Arial,sans-serif}main{width:min(1120px,90%);margin:auto;padding:28px 0 64px}
+header,nav,.row,.choices,.meter,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:22px;border-bottom:1px solid #cccac1}header b{font-size:22px;letter-spacing:-.04em}a{color:inherit;text-underline-offset:4px}header i{display:inline-block;width:16px;height:16px;background:#ee511a;box-shadow:inset -5px -5px #c53605;margin-right:9px}
+h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.045em;line-height:1.07;margin:40px 0 14px;text-wrap:balance}
+p{max-width:64ch;color:#4e514d;margin:0 0 24px}button,select,input{font:inherit;min-height:44px;padding:9px 14px;background:transparent;color:inherit;border:1px solid #adafa8;border-radius:8px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#191a17}button[aria-pressed=true]{color:white;background:#222320;border-color:#222320}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #215aca;outline-offset:3px}
+.choices{justify-content:start;gap:6px}.choices button{overflow-wrap:anywhere}.meter{height:13px;display:block;background:#e96736;border-radius:4px;overflow:hidden;margin:22px 0 10px}.meter div{height:100%;background:#19634f}
+.foot{font-weight:bold;font-variant-numeric:tabular-nums;margin-bottom:35px}.ok{color:#12604b}.miss{color:#a32d06}
+nav{margin:16px 0}#count{color:#51544d}section{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.row{border:0;border-radius:0;border-top:1px solid #cecdc4;flex-wrap:nowrap;width:100%;text-align:left;padding:14px 9px}.row[aria-current=true]{background:#e9e7df;box-shadow:inset 3px 0 #e95824}.row span{overflow-wrap:anywhere;min-width:0}.row b{font-size:14px}.row small{display:block;font:13px/1.5 monospace;color:#50524e}
+aside{background:#20221e;color:white;padding:24px;border-radius:14px;position:sticky;top:15px;overflow-wrap:anywhere}aside p{color:#e7e7dd;margin:10px 0 0}h2{font-size:23px;letter-spacing:-.03em;margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace;margin:14px 0 0;color:#f1efe7}del{color:#ffab84}ins{color:#8ce8bf;text-decoration:none}footer{margin-top:40px;border-top:1px solid #cccac1;padding-top:20px;font-size:14px}
+@media(max-width:760px){section{display:block}aside{position:static;margin:14px 0;padding:18px}#list{max-height:310px;overflow:auto}nav input{width:100%}.choices{gap:5px}button,select{font-size:15px}main{padding-top:16px}h1{margin-top:28px}}
+</style></head><body><main>
+<header><b><i></i>EvalMutant</b><a href="https://github.com/ash1sh95/evalmutant">View on GitHub ↗</a></header>
+<h1 id="headline">Which edits got through?</h1>
+<p id="intro">A caught edit was rejected. A survivor was accepted. Review each survivor before deciding whether the scorer needs to change.</p>
+<div class="choices" id="modes"></div>
+<div class="meter" aria-hidden="true"><div id="bar"></div></div>
+<div class="foot" aria-live="polite"><span class="ok" id="caught"></span><span id="total"></span><span class="miss" id="survived"></span></div>
+<nav aria-label="Filter results">
+<input type="search" id="find" aria-label="Search cases or changes" placeholder="Find a case or change">
+<select id="filter" aria-label="Outcome"><option value="">All edits</option><option value="survived">Survived</option><option value="caught">Caught</option></select>
+<span id="count"></span></nav>
+<section><div id="list"></div><aside role="region" aria-label="Edit details" aria-live="polite"><h2 id="name"></h2><p id="reason"></p><pre id="detail"></pre></aside></section>
+<footer>Mutation sensitivity is not model accuracy. These results describe a fixed set of edited examples. No tools were executed by the mutation engine.</footer>
+<noscript>Enable JavaScript to explore the saved results, or use the Markdown report.</noscript>
+</main>
+<script type="application/json" id="payload">{"cases": 1, "caught": 2, "survived": 7, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}, {"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12501}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42_edited", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42"}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD_edited"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_citation:0", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": []}}, {"case": "refund", "mutation": "change_citation:0", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7_edited"]}}], "example": "refund", "comparison": {"cases": 1, "caught": 9, "survived": 0, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught"}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "caught"}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "caught"}, {"case": "refund", "mutation": "drop_citation:0", "status": "caught"}, {"case": "refund", "mutation": "change_citation:0", "status": "caught"}], "scorer": "exact"}, "primary": "route"}</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent),reports=[data];
+if(data.example==='refund'){
+ document.title='EvalMutant | Test your AI tests';
+ textExample();
+}
+function textExample(){
+ document.getElementById('headline').textContent='Right tool. Wrong refund.';
+ document.getElementById('intro').textContent='Would your test catch a one-cent mistake? Switch between two scorers on nine synthetic edits. Route checks tool names. Exact checks every field, which is useful for fixed JSON but too strict for many real answers.';
+ const group=document.createElement('div');group.className='choices';
+ for(const [label,href] of [['Get the skill','https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip'],['Install the CLI','https://github.com/ash1sh95/evalmutant#quickstart'],['GitHub ↗','https://github.com/ash1sh95/evalmutant']]){
+ const a=document.createElement('a');a.textContent=label;a.href=href;group.append(a)
+ }
+ group.style.gap='18px';document.querySelector('header a').replaceWith(group);
+}
+if(data.comparison)reports.push(data.comparison);
+let mode=0,selected=0;
+const text=(id,value)=>$(id).textContent=value;
+const make=(tag,value,cls='')=>{const n=document.createElement(tag);n.textContent=value;n.className=cls;return n};
+const key=r=>JSON.stringify([r.case,r.mutation]),reg=new Set((data.regressions||[]).map(key));
+const titles=['Omit the refund call','Repeat the refund call','Change the amount by one cent','Change the order ID','Omit the amount','Omit the order ID','Change the currency','Remove the citation','Change the citation ID'];
+const labelFor=(row,i)=>data.example==='refund'?titles[i]:row.case;
+if('regressions' in data)$('filter').add(new Option('New survivors ('+reg.size+')','new'));
+reports.forEach((r,i)=>{
+const b=make('button',data.example==='refund'?(i?'Exact JSON':'Route only'):(i?r.scorer:data.primary));b.onclick=()=>{mode=i;draw()};$('modes').append(b)
+});
+function show(i){
+selected=i;
+for(const el of $('list').children)el.setAttribute('aria-current',String(Number(el.dataset.id)===i));
+const row=reports[mode].results[i],source=data.results[i],detail=$('detail');detail.replaceChildren();
+text('name',data.example==='refund'?titles[i]:row.case+' / '+row.mutation);
+text('reason',row.status==='caught'?'Rejected by this scorer.':'Accepted by this scorer. Is the change allowed by your contract?');
+if(data.example==='refund'&&row.mutation==='change_arg:/calls/0/arguments/amount_cents')text('reason',mode?'Caught: $125.01 is not the expected $125.00.':'Missed: $125.00 became $125.01. The tool name stayed the same.');
+if(!source.before){detail.textContent='Values omitted. Use --show only on approved examples.';return}
+const before=JSON.stringify(source.before,null,2).split('\n'),after=JSON.stringify(source.after,null,2).split('\n');
+let a=0,z=0;while(a<before.length&&before[a]===after[a])a++;
+while(z<Math.min(before.length,after.length)-a&&before.at(-1-z)===after.at(-1-z))z++;
+const lines=(arr,tag,sign)=>{for(const line of arr)detail.append(make(tag,sign+line+'\n'))};
+lines(before.slice(0,a),'span','  ');lines(before.slice(a,before.length-z),'del','- ');lines(after.slice(a,after.length-z),'ins','+ ');lines(before.slice(before.length-z),'span','  ');
+}
+function draw(){
+const r=reports[mode],f=$('filter').value,q=$('find').value.toLowerCase(),list=$('list');
+[...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+text('caught',r.caught+' caught');text('survived',r.survived+' survived');text('total',r.results.length+' edits');
+$('bar').style.width=100*r.caught/r.results.length+'%';list.replaceChildren();
+r.results.forEach((row,i)=>{
+const isNew=!mode&&reg.has(key(row));
+if((f==='new'?!isNew:f&&row.status!==f)||!(row.case+' '+row.mutation+' '+labelFor(row,i)).toLowerCase().includes(q))return;
+const b=make('button','','row'),label=make('span',labelFor(row,i));b.dataset.id=i;
+label.append(make('small',row.mutation));b.append(label,make('b',isNew?'New survivor':row.status,row.status==='caught'?'ok':'miss'));
+b.onclick=()=>{show(i);if(innerWidth<=760)document.querySelector('aside').scrollIntoView({block:'nearest'})};list.append(b)
+});
+text('count',list.children.length+' shown');
+if(list.children.length)show([...list.children].some(b=>Number(b.dataset.id)===selected)?selected:Number(list.firstChild.dataset.id));
+else{text('name','No matching edits');text('reason','Change the filter or clear your search.');text('detail','')}
+}
+$('find').oninput=draw;$('filter').onchange=draw;selected=Math.max(0,data.results.findIndex(r=>r.status==='survived'));draw();
+</script></body></html>

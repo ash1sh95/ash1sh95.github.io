@@ -130,23 +130,23 @@
           <div>
             <a class="inline" href="./projects.html#mutant">← Projects</a>
             <h1>EvalMutant<span class="orange">.</span></h1>
-            <p class="lead">What does a tool receive when an AI agent leaves out an argument?</p>
+            <p class="lead">Would your AI tests catch a wrong answer?</p>
             <p>
-              I compared 110 default values in Unity Catalog’s Python client
-              with Spark SQL. In 27 cases, the client returned SQL text instead
-              of a duration. All 27 traced back to one precision limit.
+              I built EvalMutant to test the scorer itself. In a synthetic refund,
+              checking tool names caught only two of nine edits. Try changing
+              the amount by a cent without changing the tool.
             </p>
             <div class="links">
-              <a class="btn" href="https://github.com/ash1sh95/evalmutant"
-                >Get the CLI ↗</a
+              <a class="btn" href="./evalmutant/"
+                >Try the demo →</a
               ><a
                 class="inline"
-                href="https://github.com/unitycatalog/unitycatalog/issues/2815"
-                >Upstream report ↗</a
+                href="https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip"
+                >Get the skill ↓</a
               ><a
                 class="inline"
-                href="https://github.com/ash1sh95/evalmutant/blob/main/docs/contracts.md"
-                >Reproduce ↗</a
+                href="https://github.com/ash1sh95/evalmutant"
+                >GitHub ↗</a
               >
             </div>
           </div>
@@ -168,7 +168,7 @@
             <span>Unity Catalog · cd78dda</span><code id="uc-value"></code>
           </div>
         </section>
-        <p class="note">Replay of nine saved cases, not live compute. My local patch matched Spark in all 110 cases. The upstream report is separate from my five merged fixes.</p>
+        <p class="note">These nine saved examples come from a separate study of 110 defaults. One precision limit caused 27 mismatches. My local patch matched Spark in all 110 cases. The <a class="inline" href="https://github.com/unitycatalog/unitycatalog/issues/2815">upstream report ↗</a> is separate from my five merged fixes. <a class="inline" href="https://github.com/ash1sh95/evalmutant/blob/main/docs/contracts.md">Reproduce the study ↗</a></p>
         <h2 id="scorers" class="scorer-title">Would the scorer catch it?</h2>
         <p>In a separate experiment, I changed one number or tool call at a time across eight offline Databricks Agent Kit examples. All three scorers accepted the originals. <a class="inline" href="https://github.com/ash1sh95/evalmutant/blob/main/docs/study.md">Study ↗</a> · <a class="inline" href="https://github.com/ash1sh95/evalmutant/blob/main/docs/sql.md">SQL counterexamples ↗</a></p>
         <section class="bench">
