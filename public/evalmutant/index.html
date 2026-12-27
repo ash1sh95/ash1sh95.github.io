@@ -71,7 +71,7 @@ footer{margin-top:12px;color:#504f56}
 <header>
   <b><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#5746cb" d="M1 9 14 2l7 4-13 7zm0 2 12 7v13L1 24zm14 7 13-7v13l-13 7z"/><path fill="#ed5a15" d="M19 5 26 1l6 3-7 4zm0 2 5 3v6l-5-3zm7 3 6-4v6l-6 4z"/></svg>EvalMutant</b>
   <div class="product-links">
-    <a href="https://ash1sh95.github.io/evaluation.html">Studies</a>
+    <a href="./parity/">Grader study</a>
     <a href="https://github.com/ash1sh95/evalmutant/blob/main/docs/guide.md">Docs</a>
     <a href="https://github.com/ash1sh95/evalmutant">GitHub ↗</a>
   </div>
@@ -81,7 +81,7 @@ footer{margin-top:12px;color:#504f56}
     <h1>Would your tests<br>catch a wrong<br>answer<span>?</span></h1>
     <p>EvalMutant changes one detail in an AI response at a time and shows which mistakes your tests let through. Free, open source and offline.</p>
     <div class="actions">
-      <a class="primary" href="https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip">Get the skill ↓</a>
+      <a class="primary" href="https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-skill.zip">Get the skill ↓</a>
       <a href="#install" id="install-link">Install the CLI →</a>
     </div>
   </div>
@@ -215,10 +215,11 @@ footer{margin-top:12px;color:#504f56}
 <select id="filter" aria-label="Outcome"><option value="">All edits</option><option value="survived">Survived</option><option value="caught">Caught</option></select>
 <span id="count"></span></nav>
 <section><div id="list"></div><aside role="region" aria-label="Edit details" aria-live="polite"><h2 id="name"></h2><p id="reason"></p><pre id="detail"></pre></aside></section>
+<p style="margin-top:30px"><a style="text-decoration:underline" href="./parity/">Compare Python and Promptfoo on 74 synthetic checks →</a></p>
 <details id="install">
   <summary>Run the same test locally</summary>
   <p>Use Python 3.10 or newer in a fresh virtual environment. Install the GitHub release, run the synthetic example, then open refund.html in a browser.</p>
-  <pre id="commands">python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-1.0.0-py3-none-any.whl
+  <pre id="commands">python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-1.1.0-py3-none-any.whl
 evalmutant refund --compare exact --show --html refund.html</pre>
   <button id="copy-command">Copy commands</button>
   <p>The command compares Route only with Exact JSON. For the Amount check, see the <a href="https://github.com/ash1sh95/evalmutant/blob/main/scripts/build_demo.py">Python example</a>. No model calls or live refunds.</p>
