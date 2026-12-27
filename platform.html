@@ -6,7 +6,7 @@
     <title>Data &amp; AI Strategy and Architecture | Ashish Arun</title>
     <meta
       name="description"
-      content="How I brought evaluation, access control and deployment standards together for product teams at GM Financial."
+      content="My approach to data and AI architecture, illustrated with independent experiments in Spark performance and AI evaluation."
     />
     <meta name="author" content="Ashish Arun" />
     <meta name="theme-color" content="#f8f7f2" />
@@ -22,11 +22,11 @@
     />
     <meta
       property="og:description"
-      content="How I brought evaluation, access control and deployment standards together for product teams at GM Financial."
+      content="My approach to data and AI architecture, illustrated with independent experiments in Spark performance and AI evaluation."
     />
     <meta
       property="og:image"
-      content="https://ash1sh95.github.io/og-image.png?v=3"
+      content="https://ash1sh95.github.io/og-image.png?v=4"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -37,11 +37,11 @@
     />
     <meta
       name="twitter:description"
-      content="How I brought evaluation, access control and deployment standards together for product teams at GM Financial."
+      content="My approach to data and AI architecture, illustrated with independent experiments in Spark performance and AI evaluation."
     />
     <meta
       name="twitter:image"
-      content="https://ash1sh95.github.io/og-image.png?v=3"
+      content="https://ash1sh95.github.io/og-image.png?v=4"
     />
     <script type="application/ld+json">
       {
@@ -49,7 +49,6 @@
         "@type": "Person",
         "name": "Ashish Arun",
         "jobTitle": "Technical Principal, Data & AI Enablement",
-        "worksFor": { "@type": "Organization", "name": "GM Financial" },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Dallas",
@@ -95,8 +94,7 @@
       >
       <nav id="nav" aria-label="Main">
         <a aria-current="page" href="./platform.html">Architecture</a>
-        <a href="./work.html">Work</a>
-        <a href="./ideas.html">Ideas</a>
+        <a href="./projects.html">Projects</a>
         <a href="./about.html">About</a>
         <a class="mobile" href="#contact">Contact</a>
       </nav>
@@ -132,10 +130,10 @@
     <main id="main" tabindex="-1" class="wrap">
       <section class="page split">
         <div>
-          <h1>One platform, three teams<span class="orange">.</span></h1>
+          <h1>How I think about architecture<span class="orange">.</span></h1>
           <p class="lead">
-            At GM Financial, I designed a shared GenAI framework that cut
-            time to market for AI features by 40% across three product teams.
+            I start with the decision a team needs to make. Then I design the
+            smallest experiment that could change my mind.
           </p>
         </div>
         <img
@@ -171,39 +169,25 @@
         </div>
       </section>
       <section class="block">
-        <h2>Inside the GenAI framework</h2>
+        <h2>Two decisions, tested in public</h2>
         <div>
-          <p class="lead">
-            A single quality score would hide the differences between products.
-            I standardized how teams test and release a feature, while leaving
-            each team in charge of what counts as a good answer.
-          </p>
+          <p class="lead">These examples come from my independent projects.</p>
           <article>
-            <h3>Share the test process, not the examples</h3>
-            <p>
-              I led the evaluation of DSPy and LangChain. We chose DSPy for
-              complex agent workflows. Each team supplies examples from its own
-              product so it can compare a proposed change with the current version.
-            </p>
+            <h3>Should a faster query replace the original?</h3>
+            <p>Only if it gives the same answer. In <a class="inline" href="./stagefit-story.html">Stagefit Lab</a>,
+              I deliberately changed every sum by one. The query still returned
+              32 rows. Comparing the values caught the error before timing began.</p>
           </article>
           <article>
-            <h3>Separate access from approval</h3>
-            <p>
-              Unity Catalog controls access to functions. Access alone doesn’t
-              tell us whether a particular action should go ahead. A separate
-              policy determines when a person must approve the call.
-            </p>
+            <h3>How much should I trust a passing test?</h3>
+            <p>In <a class="inline" href="./evaluation.html#scorers">EvalMutant</a>, I changed
+              numbers and tool calls in examples that already passed. The original
+              checks caught 9 of 47 edits. Checking tool order and invoice amounts
+              raised that to 32. The remaining edits need inspection: a changed
+              number isn’t always a wrong answer.</p>
           </article>
-          <article>
-            <h3>Make releases repeatable</h3>
-            <p>
-              I used Terraform to reproduce Azure infrastructure. Databricks
-              Model Serving and MLflow connect model deployments to their
-              evaluation results.
-            </p>
-          </article>
-          <a class="next" href="./lab.html"
-            >Try an independent policy simulation
+          <a class="next" href="./projects.html"
+            >Explore my independent projects
             <svg
               class="ico"
               aria-hidden="true"

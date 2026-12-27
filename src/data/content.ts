@@ -7,7 +7,7 @@ export const personalInfo = {
     title: "Technical Principal — Data & AI",
     tagline: "Architecting production AI systems & cloud platforms — Databricks · Azure",
     subtitle: "AI Systems Architecture · Databricks · Azure Cloud — production GenAI platforms at enterprise scale",
-    bio: "Technical Principal — Data & AI at GM Financial with 5+ years of experience. Architects and builds production AI systems and cloud data platforms on Databricks and Azure — and the safety controls that let enterprises trust them. Open-source contributor to Databricks projects.",
+    bio: "Technical Principal in Data and AI Enablement. Projects on this site are independent.",
     social: {
         linkedin: "https://www.linkedin.com/in/ashish-a/",
         github: "https://github.com/ash1sh95",
@@ -32,21 +32,19 @@ export const techStack = [
 
 export const stats = [
     { label: "Years Experience", value: "5+" },
-    { label: "Faster AI Feature Delivery", value: "40%" },
     { label: "Certifications", value: "10+" },
-    { label: "Product Teams Served", value: "3+" }
 ];
 
 export const about = [
     {
         icon: Code,
         title: "Technical Principal",
-        description: "Technical Principal — Data & AI at GM Financial with 5+ years of experience building data and AI platforms on Azure and Databricks. Leading end-to-end AI implementations."
+        description: "Data and AI strategy, architecture and feature enablement."
     },
     {
         icon: Brain,
         title: "GenAI & MLOps Leader",
-        description: "Architected enterprise GenAI frameworks serving multiple product teams. Works on agent governance, LLM evaluation, and production AI infrastructure. Established Databricks Center of Excellence."
+        description: "Data and AI strategy, platform architecture and feature enablement."
     },
     {
         icon: Database,
@@ -56,7 +54,7 @@ export const about = [
     {
         icon: Cloud,
         title: "Cloud Infrastructure",
-        description: "Designs and builds cloud infrastructure on Azure — Azure-certified, proficient in IaC (Terraform), CI/CD automation, and Kubernetes. Reduced deployment times by 40% through infrastructure automation and best practices."
+        description: "Designs and builds cloud infrastructure on Azure — Azure-certified, proficient in IaC (Terraform), CI/CD automation, and Kubernetes.."
     },
     {
         icon: ShieldCheck,
@@ -95,44 +93,28 @@ export const experience = [
         role: "Technical Principal — Data & AI",
         date: "Present",
         logo: "https://logo.clearbit.com/gmfinancial.com",
-        description: [
-            "Leads agentic AI work on Databricks — production agents built on Unity Catalog functions, Model Serving, and MLflow.",
-            "Designs agent governance and control-plane patterns: judge-before-action policy checks, tool rate limits, human approvals, and audit trails for agent actions.",
-            "Owns evaluation practices for GenAI systems — DSPy and MLflow-based evaluations that gate what ships to production.",
-            "Open-source contributor to Databricks projects (databricks-ai-bridge)."
-        ]
+        description: []
     },
     {
         company: "GM Financial",
         role: "Data Engineer III",
         date: "Feb 2025 – Present",
         logo: "https://logo.clearbit.com/gmfinancial.com",
-        description: [
-            "Architected the organization's GenAI reference framework, defining standards for model evaluation, security, and IaC. Serves 3+ product teams, accelerating AI feature time-to-market by 40%.",
-            "Led the establishment of the Databricks Center of Excellence, creating technical curriculum and mentoring senior engineers in advanced Data Engineering, MLOps, and GenAI.",
-            "Drove the technical evaluation and adoption of DSPy framework over LangChain, proving its superior modularity for complex agentic workflows."
-        ]
+        description: []
     },
     {
         company: "GM Financial",
         role: "Data Engineer II",
         date: "August 2023 – Feb 2025",
         logo: "https://logo.clearbit.com/gmfinancial.com",
-        description: [
-            "Databricks, Azure, IaC, Python and Gen AI development.",
-            "Implemented advanced data pipelines and infrastructure automation."
-        ]
+        description: []
     },
     {
         company: "GM Financial",
         role: "Data Engineer I",
         date: "Oct 2022 – August 2023",
         logo: "https://logo.clearbit.com/gmfinancial.com",
-        description: [
-            "Led advanced Synapse pipelines and Databricks notebooks for high-volume data ingestion into Adobe Experience Platform.",
-            "Migrated Hive to Unity Catalog; Automated Azure resources with Terraform IaC.",
-            "Led CI/CD, RBAC, and AI infrastructure explorations, reducing deployment time by 40%."
-        ]
+        description: []
     },
     {
         company: "Snagajob Inc.",

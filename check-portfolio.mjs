@@ -16,9 +16,15 @@ const pages = readdirSync("dist").filter((path) => path.endsWith(".html"));
 assert.ok(pages.includes("evaluation.html") && pages.includes("resume.html"));
 for (const page of pages) {
   const html = readFileSync(join("dist", page), "utf8");
+  if (!["resume.html", "about.html"].includes(page)) assert.doesNotMatch(html, /GM Financial/i);
+  assert.doesNotMatch(html, /GenAI framework|40% less time|Center of Excellence/i);
+  if (["work.html", "ideas.html"].includes(page)) {
+    assert.ok(html.includes("./projects.html"));
+    continue;
+  }
   if (page === "open-source.html") {
-    assert.ok(html.includes('content="0;url=./work.html#unity"'));
-    assert.ok(readFileSync("dist/work.html", "utf8").includes('id="unity"'));
+    assert.ok(html.includes('content="0;url=./projects.html#unity"'));
+    assert.ok(readFileSync("dist/projects.html", "utf8").includes('id="unity"'));
     continue;
   }
   assert.equal((html.match(/<main\b/g) || []).length, 1, page);
@@ -26,9 +32,9 @@ for (const page of pages) {
   if (page !== "resume.html") {
     const nav = html.match(/<nav\b[\s\S]*?<\/nav>/)[0];
     assert.deepEqual([...nav.matchAll(/href="\.\/(.*?)\.html"/g)].map(m => m[1]),
-      ["platform", "work", "ideas", "about"], page);
+      ["platform", "projects", "about"], page);
   }
-  if (page === "work.html" || page === "index.html") {
+  if (page === "index.html") {
     assert.equal((html.match(/class="project /g) || []).length, 3);
     assert.match(html, /01 \/ 03/);
   }

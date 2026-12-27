@@ -9,8 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: [
         "index",
-        "work",
-        "ideas",
+        "projects",
         "about",
         "lab",
         "platform",

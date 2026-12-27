@@ -2,13 +2,13 @@ import "./portrait.js";
 import "./showcase.css";
 import "./showcase.js";
 const legacy = {
-  "#projects": "work",
-  "#open-source": "work.html#unity",
-  "#oss": "work.html#unity",
+  "#projects": "projects",
+  "#open-source": "projects.html#unity",
+  "#oss": "projects.html#unity",
   "#community": "about",
   "#depth": "about",
   "#about": "about",
-  "#what-i-do": "work",
+  "#what-i-do": "platform",
   "#gate": "lab",
   "#proof": "platform",
 };

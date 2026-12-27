@@ -6,8 +6,6 @@ import AssemblingHeading from '../components/AssemblingHeading';
 /* Scale facts already stated in the entries' own description text,
    surfaced as a metrics line — nothing added, nothing reworded. */
 const ROLE_METRICS: Record<string, string> = {
-    'GM Financial · Data Engineer III': '3+ product teams · 40% faster AI feature time-to-market · Databricks Center of Excellence',
-    'GM Financial · Data Engineer I': '40% deployment-time reduction · Hive → Unity Catalog migration',
 };
 
 const Experience = () => {
