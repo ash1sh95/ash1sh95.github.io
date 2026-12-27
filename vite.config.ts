@@ -12,7 +12,6 @@ export default defineConfig({
         "work",
         "ideas",
         "about",
-        "open-source",
         "lab",
         "platform",
         "evaluation",

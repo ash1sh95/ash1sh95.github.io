@@ -16,6 +16,11 @@ const pages = readdirSync("dist").filter((path) => path.endsWith(".html"));
 assert.ok(pages.includes("evaluation.html") && pages.includes("resume.html"));
 for (const page of pages) {
   const html = readFileSync(join("dist", page), "utf8");
+  if (page === "open-source.html") {
+    assert.ok(html.includes('content="0;url=./work.html#unity"'));
+    assert.ok(readFileSync("dist/work.html", "utf8").includes('id="unity"'));
+    continue;
+  }
   assert.equal((html.match(/<main\b/g) || []).length, 1, page);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, page);
   if (page !== "resume.html") {
@@ -24,8 +29,8 @@ for (const page of pages) {
       ["platform", "work", "ideas", "about"], page);
   }
   if (page === "work.html" || page === "index.html") {
-    assert.equal((html.match(/class="project /g) || []).length, 4);
-    assert.match(html, /01 \/ 04/);
+    assert.equal((html.match(/class="project /g) || []).length, 3);
+    assert.match(html, /01 \/ 03/);
   }
   for (const [, link] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url = new URL(link, "https://ash1sh95.github.io/" + page);

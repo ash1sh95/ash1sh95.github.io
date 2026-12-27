@@ -3,8 +3,8 @@ import "./showcase.css";
 import "./showcase.js";
 const legacy = {
   "#projects": "work",
-  "#open-source": "open-source",
-  "#oss": "open-source",
+  "#open-source": "work.html#unity",
+  "#oss": "work.html#unity",
   "#community": "about",
   "#depth": "about",
   "#about": "about",
@@ -13,7 +13,7 @@ const legacy = {
   "#proof": "platform",
 };
 if (document.querySelector(".front") && Object.hasOwn(legacy, location.hash))
-  location.replace("./" + legacy[location.hash] + ".html");
+  location.replace("./" + legacy[location.hash] + (legacy[location.hash].includes("#") ? "" : ".html"));
 const menu = document.querySelector(".menu"),
   nav = document.querySelector("nav");
 function toggle(open) {

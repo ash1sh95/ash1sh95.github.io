@@ -607,6 +607,22 @@ img.stack {
 #examples {
   scroll-margin-top: 35px;
 }
+.contribution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  max-width: none;
+  padding: 21px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 30vh;
+}
+.contribution strong { color: var(--ink); }
+.contribution a { text-decoration: underline; text-underline-offset: 4px; }
+.contribution a:hover { color: #ac3309; }
+@media (min-width: 981px) {
+  .deck.compact .controls { display: none; }
+  .deck.compact .rail { touch-action: auto; }
+}
 .thumbs button {
   font-size: clamp(13px, 1.08vw, 18px);
 }
