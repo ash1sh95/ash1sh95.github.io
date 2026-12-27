@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stagefit | Ashish Arun</title>
+    <meta
+      name="description"
+      content="How I built and tested a local Spark worker estimator for Chrome."
+    />
+    <meta name="author" content="Ashish Arun" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <link
+      rel="canonical"
+      href="https://ash1sh95.github.io/stagefit-story.html"
+    />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:url"
+      content="https://ash1sh95.github.io/stagefit-story.html"
+    />
+    <meta property="og:title" content="Stagefit | Ashish Arun" />
+    <meta
+      property="og:description"
+      content="How I built and tested a local Spark worker estimator for Chrome."
+    />
+    <meta
+      property="og:image"
+      content="https://ash1sh95.github.io/stagefit/preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="910" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stagefit | Ashish Arun" />
+    <meta
+      name="twitter:description"
+      content="How I built and tested a local Spark worker estimator for Chrome."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ash1sh95.github.io/stagefit/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ashish Arun",
+        "jobTitle": "Technical Principal, Data & AI",
+        "worksFor": { "@type": "Organization", "name": "GM Financial" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX"
+        },
+        "email": "ashish1995@gmail.com",
+        "url": "https://ash1sh95.github.io/",
+        "sameAs": [
+          "https://github.com/ash1sh95",
+          "https://www.linkedin.com/in/ashish-a/"
+        ],
+        "knowsAbout": [
+          "Databricks",
+          "Unity Catalog",
+          "Agent governance",
+          "LLM evaluation",
+          "DSPy",
+          "MLflow",
+          "Data platforms"
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22buddy%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%23f54e16%22%20d%3D%22M3%201h2v2h4V1h2v2h1v2h1v1h1v4h-2V8h-1v3H9v-1H5v1H3V8H2v2H0V6h1V5h1V3h1zM1%2011h3v1H1zm9%200h3v1h-3z%22%2F%3E%3Cpath%20class%3D%22eyes%22%20fill%3D%22%231b1c19%22%20d%3D%22M4%205h2v2H4zm4%200h2v2H8z%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="./folio.css" />
+    <script type="module" src="./folio.js"></script>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="./index.html"
+        ><svg class="buddy" aria-hidden="true" viewBox="0 0 14 13">
+          <path
+            fill="#f54e16"
+            d="M3 1h2v2h4V1h2v2h1v2h1v1h1v4h-2V8h-1v3H9v-1H5v1H3V8H2v2H0V6h1V5h1V3h1zM1 11h3v1H1zm9 0h3v1h-3z"
+          />
+          <path class="eyes" fill="#1b1c19" d="M4 5h2v2H4zm4 0h2v2H8z" /></svg
+        >Ashish Arun</a
+      >
+      <nav id="nav">
+        <a aria-current="page" href="./work.html">Work</a
+        ><a href="./open-source.html">Open source</a><a href="./lab.html">Lab</a
+        ><a href="./about.html">About</a
+        ><a class="mobile" href="#contact">Contact</a>
+      </nav>
+      <a class="btn outline topcontact" href="#contact"
+        >Get in touch
+        <svg
+          class="ico"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M6 5h13v13" /></svg></a
+      ><button class="menu" aria-controls="nav" aria-expanded="false">
+        Menu
+        <svg
+          class="ico"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 8h20M2 16h20" />
+        </svg>
+      </button>
+    </header>
+    <main class="wrap sf-story">
+      <section class="sf-top">
+        <div>
+          <a class="inline" href="./work.html#stagefit">← Selected work</a>
+          <h1>Stagefit<span class="orange">.</span></h1>
+          <p class="lead">How many Spark workers are worth paying for?</p>
+          <p>
+            I built a browser tool that replays one event log across 12 cluster
+            sizes. Engineers can compare time and cost without sending their
+            logs to a server.
+          </p>
+          <div class="links">
+            <a class="btn" href="./stagefit/#demo">Try the demo →</a
+            ><a class="inline" href="./stagefit/Stagefit.zip" download
+              >Chrome extension ↓</a
+            >
+          </div>
+        </div>
+        <img
+          src="./showcase/stagefit.webp"
+          alt="Three descending stacks of green server blades"
+          width="1100"
+          height="825"
+        />
+      </section>
+      <section class="sf-demos">
+        <article>
+          <h2>Trade time for cost.</h2>
+          <p>
+            In the synthetic demo, a 30% time allowance changes the trial from
+            48 workers to 12. The modeled bill falls from $4.62 to $1.47, with
+            79 seconds of extra task time.
+          </p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            aria-label="Silent demo of the four-step sizing walkthrough"
+            poster="./showcase/tour.webp"
+            src="./showcase/tour.mp4"
+          ></video>
+          <a class="inline" href="./showcase/stagefit-tour.gif"
+            >View walkthrough GIF ↗</a
+          >
+        </article>
+        <article>
+          <h2>Compare a baseline.</h2>
+          <p>
+            Select a bar to compare that configuration with the suggested trial.
+            Set a combined rate or calculate it from compute and Databricks
+            units, then export the numbers.
+          </p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            aria-label="Silent demo of the cost chart and baseline comparison"
+            poster="./showcase/cost.webp"
+            src="./showcase/cost.mp4"
+          ></video>
+          <a class="inline" href="./showcase/stagefit-cost.gif"
+            >View comparison GIF ↗</a
+          >
+        </article>
+      </section>
+      <section class="sf-proof">
+        <h2>Where the model misses<span class="orange">.</span></h2>
+        <p>
+          I replayed a two-slot Spark trace against runs at one, two and four
+          local slots. It came close at the original concurrency but missed when
+          I changed it. Stagefit now shows the observed peak beside the proposed
+          capacity.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Local slots</th>
+              <th>Replay</th>
+              <th>Measured</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>1,661 ms</td>
+              <td>1,141.5 ms</td>
+              <td>45.5%</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>843.5 ms</td>
+              <td>836 ms</td>
+              <td>0.9%</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>440.5 ms</td>
+              <td>720.5 ms</td>
+              <td>38.9%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Median stage time over four measured runs per setting, on one machine.
+          These are local task slots, not cloud workers. The estimate helps
+          choose an experiment, not forecast an invoice.
+        </p>
+        <div class="links">
+          <a class="btn" href="./stagefit/">Open estimator →</a
+          ><a
+            class="inline"
+            href="https://github.com/ash1sh95/databricks-insight-agent/tree/main/benchmarks/stagefit"
+            >Reproduce ↗</a
+          ><a
+            class="inline"
+            href="https://github.com/ash1sh95/databricks-insight-agent/tree/main/stagefit"
+            >Source ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="row">
+          <h2 class="headline">Let’s talk<span class="orange">.</span></h2>
+          <div>
+            <a class="email" href="mailto:ashish1995@gmail.com"
+              >ashish1995@gmail.com
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><button id="copy" aria-live="polite">Copy</button>
+          </div>
+        </div>
+        <div class="row last">
+          <span>© Ashish Arun · Dallas, TX</span>
+          <div class="social">
+            <a href="https://github.com/ash1sh95"
+              >GitHub
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.linkedin.com/in/ashish-a/"
+              >LinkedIn
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="./resume.html"
+              >Résumé
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -15,6 +15,7 @@ export default defineConfig({
         "lab",
         "platform",
         "evaluation",
+        "stagefit-story",
       ].map((name) => name + ".html"),
     },
   },

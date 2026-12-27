@@ -127,7 +127,7 @@
         <div class="deckhead">
           <h1>Selected work<span class="orange">.</span></h1>
           <div class="controls">
-            <output aria-live="polite">01 / 05</output
+            <output aria-live="polite">01 / 06</output
             ><button aria-label="Previous project" data-step="-1">
               <svg
                 class="ico"
@@ -159,9 +159,51 @@
         </div>
         <div class="rail">
           <article
-            class="project mutant"
-            aria-label="1 of 5: EvalMutant"
+            class="project stagefit"
+            aria-label="1 of 6: Stagefit"
             data-index="0"
+          >
+            <a
+              class="artlink"
+              href="./stagefit-story.html"
+              aria-label="View case study"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/stagefit.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3><a href="./stagefit-story.html">Stagefit</a></h3>
+              <div class="sub">Apache Spark · Chrome extension</div>
+              <p>
+                Compare 12 worker counts on one Spark event log. I built a local
+                replay tool to help engineers choose what to test next.
+              </p>
+              <div class="links">
+                <a class="btn" href="./stagefit-story.html"
+                  >View case study
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a class="inline" href="./stagefit/#demo">Try demo →</a>
+              </div>
+            </div>
+          </article>
+          <article
+            class="project mutant"
+            aria-label="2 of 6: EvalMutant"
+            data-index="1"
           >
             <a
               class="artlink"
@@ -204,8 +246,8 @@
           </article>
           <article
             class="project gate"
-            aria-label="2 of 5: Agent Control Plane"
-            data-index="1"
+            aria-label="3 of 6: Agent Control Plane"
+            data-index="2"
           >
             <a
               class="artlink"
@@ -247,8 +289,8 @@
           </article>
           <article
             class="project unity"
-            aria-label="3 of 5: Unity Catalog"
-            data-index="2"
+            aria-label="4 of 6: Unity Catalog"
+            data-index="3"
           >
             <a
               class="artlink"
@@ -293,8 +335,8 @@
           </article>
           <article
             class="project framework"
-            aria-label="4 of 5: GenAI Framework"
-            data-index="3"
+            aria-label="5 of 6: GenAI Framework"
+            data-index="4"
           >
             <a
               class="artlink"
@@ -335,8 +377,8 @@
           </article>
           <article
             class="project kit"
-            aria-label="5 of 5: Databricks Agent Kit"
-            data-index="4"
+            aria-label="6 of 6: Databricks Agent Kit"
+            data-index="5"
           >
             <a
               class="artlink"
@@ -383,15 +425,18 @@
           </article>
         </div>
         <div class="thumbs">
-          <button data-goto="0" aria-label="Show EvalMutant">
+          <button data-goto="0" aria-label="Show Stagefit">
+            <img src="./showcase/stagefit.webp" alt="" />Stagefit
+          </button>
+          <button data-goto="1" aria-label="Show EvalMutant">
             <img src="./showcase/mutant.webp" alt="" />EvalMutant</button
-          ><button data-goto="1" aria-label="Show Agent Control Plane">
+          ><button data-goto="2" aria-label="Show Agent Control Plane">
             <img src="./showcase/gate.webp" alt="" />Agent Control Plane</button
-          ><button data-goto="2" aria-label="Show Unity Catalog">
+          ><button data-goto="3" aria-label="Show Unity Catalog">
             <img src="./showcase/unity.webp" alt="" />Unity Catalog</button
-          ><button data-goto="3" aria-label="Show GenAI Framework">
+          ><button data-goto="4" aria-label="Show GenAI Framework">
             <img src="./showcase/framework.webp" alt="" />GenAI Framework</button
-          ><button data-goto="4" aria-label="Show Databricks Agent Kit">
+          ><button data-goto="5" aria-label="Show Databricks Agent Kit">
             <img src="./showcase/kit.webp" alt="" />Databricks Agent Kit
           </button>
         </div>
