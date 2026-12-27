@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EvalMutant | Scorer audit</title>
+<title>EvalMutant | Test your AI tests</title>
+<meta name="description" content="Would your AI evaluation catch a one-cent refund error? Compare three scorers on nine synthetic edits, then run EvalMutant offline.">
 <style>
 *{box-sizing:border-box}body{background:#f8f7f2;color:#1d1d1a;margin:0;font:16px/1.5 Arial,sans-serif}main{width:min(1120px,90%);margin:auto;padding:28px 0 64px}
 header,nav,.row,.choices,.meter,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -14,11 +15,199 @@ nav{margin:16px 0}#count{color:#51544d}section{display:grid;grid-template-column
 .row{border:0;border-radius:0;border-top:1px solid #cecdc4;flex-wrap:nowrap;width:100%;text-align:left;padding:14px 9px}.row[aria-current=true]{background:#e9e7df;box-shadow:inset 3px 0 #e95824}.row span{overflow-wrap:anywhere;min-width:0}.row b{font-size:14px}.row small{display:block;font:13px/1.5 monospace;color:#50524e}
 aside{background:#20221e;color:white;padding:24px;border-radius:14px;position:sticky;top:15px;overflow-wrap:anywhere}aside p{color:#e7e7dd;margin:10px 0 0}h2{font-size:23px;letter-spacing:-.03em;margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace;margin:14px 0 0;color:#f1efe7}del{color:#ffab84}ins{color:#8ce8bf;text-decoration:none}footer{margin-top:40px;border-top:1px solid #cccac1;padding-top:20px;font-size:14px}
 @media(max-width:760px){section{display:block}aside{position:static;margin:14px 0;padding:18px}#list{max-height:310px;overflow:auto}nav input{width:100%}.choices{gap:5px}button,select{font-size:15px}main{padding-top:16px}h1{margin-top:28px}}
+@font-face{font-family:Manrope;src:url(./manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--paper:#f8f7f2;--ink:#19191f;--rule:#cdcdd5;--iris:#4937b6;--amber:#b53908}
+body{font-family:Manrope,Arial,sans-serif;color:var(--ink);font-weight:520}
+main{width:min(1160px,89%);padding-top:0}
+header{min-height:82px;gap:12px;border-color:var(--rule);padding-bottom:0}
+header b{display:flex;align-items:center;font-size:24px;font-weight:800}
+header svg{width:32px;height:32px;margin-right:10px}
+a{text-decoration:none}a:hover{text-decoration:underline}
+.product-links,.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:650}
+.product-links a,.actions a{display:inline-flex;align-items:center;min-height:44px}
+.hero{display:grid;grid-template-columns:58% 41%;gap:1%;align-items:center;padding:44px 0 48px}
+.hero h1{font-size:clamp(48px,6.25vw,87px);letter-spacing:-.058em;line-height:1.025;margin:0 0 23px;font-weight:800;text-wrap:initial}
+.hero h1 span{color:#e75618}
+.hero p{font-size:clamp(17px,1.5vw,21px);line-height:1.48;letter-spacing:-.02em;max-width:44ch;color:#49494f}
+.actions{gap:18px}
+.actions .primary{background:var(--ink);color:#fff;padding:0 20px;border-radius:8px;min-height:50px;gap:18px}
+.actions .primary:hover{background:var(--iris);text-decoration:none}
+.illustration{width:100%;container-type:inline-size;display:grid;justify-items:center}
+.ascii{grid-area:1/1;width:100%;font:bold 1.595cqw/1.02 'DejaVu Sans Mono',monospace;white-space:pre;letter-spacing:0;overflow-wrap:normal;margin:0;user-select:none}
+.v0{color:#7060ce}.v1{color:#5143c1}.v2{color:#2a2466}.o0{color:#bc4b00}.o1{color:#b63703}.o2{color:#902500}
+.paired,.aligned .loose{opacity:0}.aligned .paired{opacity:1}
+.stage{padding:30px 0 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;border-top:1px solid var(--rule)}
+.stage h2{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.04em;line-height:1.2;margin:0 0 10px;font-weight:780}
+.stage p{font-size:16px;max-width:55ch;margin:0}
+#modes{background:#eae9e4;border-radius:11px;padding:4px;gap:1px}
+#modes button{font-weight:650;font-size:14px;padding:7px 15px;border:0}
+#modes button:hover:not([aria-pressed=true]){background:#d9d7d2}
+#modes button[aria-pressed=true]{background:var(--iris)}
+.meter{background:#e96a31;height:10px;margin-top:24px}
+.meter div{background:var(--iris);transition:width .32s ease-out}
+.ok{color:var(--iris)}.miss{color:var(--amber)}
+.foot{margin-bottom:20px;font-size:15px}
+.row[aria-current=true]{background:#edebfa;box-shadow:inset 3px 0 var(--iris)}
+.row small{font-size:12px;color:#5d5b65;margin-top:3px}
+aside{background:#1b1a26}aside pre{font-size:13px}
+details{padding:20px 0;border-top:1px solid var(--rule);margin-top:35px}
+summary{font-size:20px;font-weight:750;cursor:pointer}
+details pre{background:#232231;border-radius:12px;padding:22px;margin:14px 0;white-space:pre-wrap}
+details a,footer a{text-decoration:underline}
+footer{margin-top:12px;color:#504f56}
+@media(max-width:950px){.stage{grid-template-columns:1fr}#modes{justify-self:start}.hero h1{font-size:6.6vw}.hero{grid-template-columns:56% 43%}}
+@media(max-width:680px){
+ main{width:89%}header{min-height:64px}header b{font-size:19px}header svg{width:24px;margin-right:6px}
+ .product-links{gap:14px;font-size:14px}.product-links a:first-child{display:none}
+ .hero{grid-template-columns:1fr;padding:20px 0 30px;gap:18px}
+ .illustration{grid-row:1;width:min(48vw,196px);margin:auto}
+ .hero h1{font-size:clamp(32px,11.5vw,62px);margin-bottom:14px}
+ .hero p{font-size:16px;margin-bottom:18px}.actions{gap:14px;font-size:14px}.actions .primary{padding:0 15px}
+ .stage{padding-top:22px;gap:16px}#modes{display:flex;width:100%;flex-wrap:nowrap}#modes button{flex:1;font-size:13px;padding:5px 3px}
+ #total{font-size:13px}.foot{font-size:14px}.row{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.meter div{transition:none}}
 </style></head><body><main>
-<header><b><i></i>EvalMutant</b><a href="https://github.com/ash1sh95/evalmutant">View on GitHub ↗</a></header>
-<h1 id="headline">Which edits got through?</h1>
-<p id="intro">A caught edit was rejected. A survivor was accepted. Review each survivor before deciding whether the scorer needs to change.</p>
-<div class="choices" id="modes"></div>
+<header>
+  <b><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#5746cb" d="M1 9 14 2l7 4-13 7zm0 2 12 7v13L1 24zm14 7 13-7v13l-13 7z"/><path fill="#ed5a15" d="M19 5 26 1l6 3-7 4zm0 2 5 3v6l-5-3zm7 3 6-4v6l-6 4z"/></svg>EvalMutant</b>
+  <div class="product-links">
+    <a href="https://ash1sh95.github.io/evaluation.html">Studies</a>
+    <a href="https://github.com/ash1sh95/evalmutant/blob/main/docs/guide.md">Docs</a>
+    <a href="https://github.com/ash1sh95/evalmutant">GitHub ↗</a>
+  </div>
+</header>
+<div class="hero">
+  <div>
+    <h1>Would your tests<br>catch a wrong<br>answer<span>?</span></h1>
+    <p>EvalMutant changes one detail in an AI response at a time and shows which mistakes your tests let through. Free, open source and offline.</p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip">Get the skill ↓</a>
+      <a href="#install" id="install-link">Install the CLI →</a>
+    </div>
+  </div>
+  <div class="illustration" role="img" aria-label="An ASCII cube with one orange block that moves back into place when the selected edit is caught">
+    <pre class="ascii loose" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+                                                                                  <span class="o0">+++=%%x</span>
+                                                                              <span class="o0">xxx+=+%=+%x+++x</span>
+                                         <span class="v0">+=-x+</span>                            <span class="o0">++++++x%x%++x++xx++x=+x</span>
+                                     <span class="v0">x==:+:-==-:+=</span>                       <span class="o1">%#*</span>  <span class="o0">+x=+=++=%+=+++=</span>  <span class="o2">#8@</span>
+                                 <span class="v0">=+-+=x=-++=:+=+:-x-+=</span>                   <span class="o1">%MM#MWM</span>  <span class="o0">%xxx%=%</span>  <span class="o2">Q@@@@8@</span>
+                             <span class="v0">+</span>   <span class="v1">*</span> <span class="v0">+==x:x+-++++-=x+=</span> <span class="v2">W</span>   <span class="v0">x</span>               <span class="o1">%#W*M*%*MM@</span>   <span class="o2">Q888#@#8@@#</span>
+                         <span class="v0">:+x==+:-+</span>   <span class="v1">*</span> <span class="v0">++x-++=xx</span> <span class="v2">M</span>   <span class="v0">xx===++=-</span>           <span class="o1">@@%MWW@#@%@W</span> <span class="o2">#8@@@#8@@@@@</span>
+                     <span class="v0">++==+:-=:=+==+=:+</span>   <span class="v1">M</span> <span class="v0">+</span> <span class="v2">M</span>   <span class="v0">:x==x=:+x+++x=::-</span>       <span class="o1">#@@#MWM@%@@*</span> <span class="o2">8@8@@Q8@@#88</span>
+                 <span class="v1">%</span> <span class="v0">++x:==:+x-==+=+=+:x=+</span> <span class="v2">M</span>   <span class="v1">*</span> <span class="v0">x+x+++x+x=+=++x-+:===</span> <span class="v2">@</span>   <span class="o1">M%*M%M@%@M@#</span> <span class="o2">@@Q#8@8@@@8#</span>
+             <span class="v0">+xx+=</span>   <span class="v1">#</span> <span class="v0">++=+--+=++:=x</span> <span class="v2">W</span>   <span class="v0">++===</span>   <span class="v1">%</span> <span class="v0">x:-x+==:++=++</span> <span class="v2">@8@W@</span>     <span class="o1">#*%**#%%@W</span> <span class="o2">8@Q8@#@@8#</span>
+         <span class="v0">+::x+:--:=++=</span>   <span class="v1">%</span> <span class="v0">-::x-</span> <span class="v2">M</span>   <span class="v0">+::-=x::-++=x</span>   <span class="v1">#</span> <span class="v0">=+++=</span> <span class="v2">WMW#W@@#@</span>         <span class="o1">MW#@%M</span> <span class="o2">#Q#@8@</span>
+     <span class="v0">:==:=:+x+:++x=++:+:+x</span>       <span class="v0">+:++x:-+:+-+x:=++-+==</span>    <span class="v2">#M@@W@@@M@#8</span>             <span class="o1">%@</span> <span class="o2">#8</span>
+   <span class="v1">XXx</span> <span class="v0">=++++---:=:++xxx:</span> <span class="v2">8</span>   <span class="v0">-</span>   <span class="v1">X</span> <span class="v0">:-:=+==+++++x++-=</span> <span class="v2">#</span>   <span class="v0">+</span>   <span class="v2">#8M@@MWMM</span>
+   <span class="v1">###MXM#</span> <span class="v0">x=-+x+=-=</span> <span class="v2">M</span>   <span class="v0">x+==++:=:</span>   <span class="v1">M</span> <span class="v0">=x+=:=xx-</span> <span class="v2">#</span>   <span class="v0">=++++xx++</span>   <span class="v2">#@888</span>
+   <span class="v1">*#*X%**#*#x</span> <span class="v0">=</span> <span class="v2">M</span>   <span class="v0">++=+++=+=+:--x+x-</span>   <span class="v1">X</span> <span class="v0">:</span> <span class="v2">@</span>   <span class="v0">x+x:=x+x+=++==+:+</span>   <span class="v2">M</span>
+   <span class="v1">x*%*#%%X%M##</span>  <span class="v1">X</span> <span class="v0">+:-+=+::-=++++:x+++=+</span> <span class="v2">@</span>   <span class="v1">*</span> <span class="v0">=x+x=x=:--:+==-+x++:+</span> <span class="v2">@</span>
+   <span class="v1">%#*#*MX#X%**</span>  <span class="v1">%M#X*</span> <span class="v0">=+::++=+--+=x</span> <span class="v2">8</span>   <span class="v0">x=-x-</span>   <span class="v1">#</span> <span class="v0">:=+====-:+=x=</span> <span class="v2">W@W8W</span>
+   <span class="v1">X%#*#MX##xM*</span>  <span class="v1">#%X#M%xMM</span> <span class="v0">+=++=</span> <span class="v2">#</span>   <span class="v0">xx=+:=:=++++-</span>   <span class="v1">*</span> <span class="v0">+++xx</span> <span class="v2">@M8@@8#W8</span> <span class="v0">x+x</span>
+    <span class="v1">*%*##M%**MM</span>  <span class="v1">%##xM#xxX%*#</span>    <span class="v0">=-==-x+-+=+-==+x=+++=</span>    <span class="v2">MW@@8M@@8M@W</span> <span class="v0">-xx:x+=</span>
+        <span class="v1">%#M*M##</span>  <span class="v1">#%MxXMx**XxM</span>  <span class="v1">#*x</span> <span class="v0">++:++x=+=+++x+x:=</span> <span class="v2">@#8</span>  <span class="v2">@@@@@M##W#W8</span> <span class="v0">-++-+:++-++</span>
+   <span class="v1">%X%</span> <span class="v0">=-</span>   <span class="v1">#xM</span>  <span class="v1">*#*#M#%*##XX</span>  <span class="v1">##M#*##</span> <span class="v0">++=-=:++:</span> <span class="v2">W@M88WM</span>  <span class="v2">@@8#@W#W@MMW</span> <span class="v0">:+:=+:+++</span> <span class="v2">@#@</span>
+   <span class="v1">*M##*%%</span> <span class="v0">+-</span>    <span class="v1">xM#*M*xX*#*x</span>  <span class="v1">M#%#M%**#xX</span> <span class="v0">x</span> <span class="v2">8@8@@8@W@@@</span>  <span class="v2">#M8@#WM##MM@</span> <span class="v0">=:=+=</span> <span class="v2">W#@#M@#</span>
+   <span class="v1">##X*%M*x%#X</span> <span class="v0">+</span>    <span class="v1">%#*M####X</span>  <span class="v1">##*Xxx##M*#%</span> <span class="v2">8MM@8#W#8M8@</span>  <span class="v2">W#8#@MM##</span>    <span class="v0">=</span> <span class="v2">M#M8@W#WMW8</span>
+   <span class="v1">*X*#*M##%*Xx</span>  <span class="v1">%</span> <span class="v0">=+</span>   <span class="v1">%#*xx</span>  <span class="v1">M*##*%x%X#x#</span> <span class="v2">@MM@W##WW8MW</span>  <span class="v2">MM#@@</span>   <span class="v0">:-</span> <span class="v2">@</span>  <span class="v2">M@MW8@M8MM@W</span>
+   <span class="v1">#M%%#M*MXM##</span>  <span class="v1">M#M##</span> <span class="v0">+x</span>   <span class="v1">#</span>  <span class="v1">%##X%%xX#M#x</span> <span class="v2">W@M@8W#WW#M@</span>  <span class="v2">M</span>   <span class="v0">x:</span> <span class="v2">W@MWM</span>  <span class="v2">#@M@8@M8W@8#</span>
+   <span class="v1">#XxXM%*%*X#X</span>  <span class="v1">*%%x*#x#X</span> <span class="v0">x=</span>   <span class="v1">M%Mxx##X*x%</span> <span class="v2">M8WM@@M8M8#</span>   <span class="v0">+=</span> <span class="v2">@8WM8#8#M</span>  <span class="v2">@@M@@#M#MM@@</span>
+    <span class="v1">Mx#M#X%%#x*</span>  <span class="v1">##x#Xx*x*xXX</span>       <span class="v1">#%*%%#%</span> <span class="v2">W8#W@@@</span>       <span class="v2">#8M@#M@#@W8M</span>  <span class="v2">#@MMM@@M#M#</span>
+        <span class="v1">%X**x##</span>  <span class="v1">%Xxx#M%XX#MX</span>  <span class="v1">MxX</span> <span class="v0">-=</span>   <span class="v1">Xx%</span> <span class="v2">@#8</span>   <span class="v0">+:</span> <span class="v2">WM@</span>  <span class="v2">@WM8@W#8MMW@</span>  <span class="v2">8#WWW@8</span>
+   <span class="v1">#M#</span> <span class="v0">+=</span>   <span class="v1">x#M</span>  <span class="v1">#XxXM#MM%X*#</span>  <span class="v1">**M###*</span> <span class="v0">++</span>     <span class="v0">+:</span> <span class="v2">MM#@8@8</span>  <span class="v2">@@M@@W@@@@MM</span>  <span class="v2">@8M</span>   <span class="v0">+x</span> <span class="v2">MMW</span>
+   <span class="v1">X*#x#X#</span> <span class="v0">+-</span>    <span class="v1">MXX##XX%xX%#</span>  <span class="v1">xX*X#X*M#x*</span> <span class="v0">=</span> <span class="v2">8@@MM@#8@@M</span>  <span class="v2">W#8@8@@M@8MW</span>    <span class="v0">=+</span> <span class="v2">WW8M@MW</span>
+   <span class="v1">X*##*##*#xM</span> <span class="v0">-</span>    <span class="v1">X*#M#X##x</span>  <span class="v1">**#xM#x*#M##</span> <span class="v2">8MM@8MM@@@@W</span>  <span class="v2">@@##MMM@@</span>    <span class="v0">:</span> <span class="v2">@MWMMMWMWM8</span>
+   <span class="v1">%X###*x#**X%</span>  <span class="v1">*</span> <span class="v0">++</span>   <span class="v1">x%%x#</span>  <span class="v1">MM*##%%xXMXx</span> <span class="v2">@8@M@M@#@##@</span>  <span class="v2">@##@@</span>   <span class="v0">x=</span> <span class="v2">#</span>  <span class="v2">@#M8W@M###@M</span>
+   <span class="v1">#xM*###%M#x%</span>  <span class="v1">#%#*#</span> <span class="v0">++</span>   <span class="v1">x</span>  <span class="v1">#M######*M#X</span> <span class="v2">W8MM88M@M8M8</span>  <span class="v2">#</span>   <span class="v0">-:</span> <span class="v2">WW@@M</span>  <span class="v2">#M8M8@M#8#@@</span>
+   <span class="v1">*M%M%%%####*</span>  <span class="v1">#M#M%x#%#</span> <span class="v0">++</span>   <span class="v1">X*#Mx#*M%#*</span> <span class="v2">WM@WM@W88WM</span>   <span class="v0">=:</span> <span class="v2">##MMWMMMM</span>  <span class="v2">M8MM#M#@M#@M</span>
+    <span class="v1">X%#xM#*%#x%</span>  <span class="v1">#*#*#%x**#**</span>       <span class="v1">**M%X*%</span> <span class="v2">M@@@##@</span>       <span class="v2">WMW@@@8W@WM#</span>  <span class="v2">@W@@#MMW#M@</span>
+        <span class="v1">#X##*#M</span>  <span class="v1">M#*%#X#%xxM%</span>  <span class="v1">%##</span> <span class="v0">-=</span>   <span class="v1">X#X</span> <span class="v2">M@#</span>   <span class="v0">+-</span> <span class="v2">MMW</span>  <span class="v2">M##@@MM@@MMW</span>  <span class="v2">#M@MMMW</span>
+            <span class="v1">#X#</span>  <span class="v1">**#%XMXM###x</span>  <span class="v1">%#%X*#M</span> <span class="v0">==</span>     <span class="v0">++</span> <span class="v2">8#MW#MM</span>  <span class="v2">MM8@@8MMM8MM</span>  <span class="v2">M#@</span>
+                 <span class="v1">######x%Xx*x</span>  <span class="v1">#*X#X#M%#*X</span> <span class="v0">x</span> <span class="v2">8@@MM8@8MW#</span>  <span class="v2">#WM88MM8M#WM</span>
+                    <span class="v1">MXXM%%x#x</span>  <span class="v1">#MM*Mx**%xM#</span> <span class="v2">W##M@#MWWM@M</span>  <span class="v2">W#MM@MM@@</span>
+                        <span class="v1">%x%MX</span>  <span class="v1">MX%x#%X#xM%X</span> <span class="v2">8#M@8@MMMW@M</span>  <span class="v2">WW8#@</span>
+                            <span class="v1">x</span>  <span class="v1">X%XMx##MxX#x</span> <span class="v2">@M#W@@MM@WM#</span>  <span class="v2">8</span>
+                                <span class="v1">x##X#**Xx**</span> <span class="v2">W8W@8#@M#MW</span>
+                                    <span class="v1">XxMMxM#</span> <span class="v2">M8@#@MW</span>
+                                        <span class="v1">MxX</span> <span class="v2">M@M</span></pre>
+    <pre class="ascii paired" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                         <span class="v0">+=-x+</span>
+                                     <span class="v0">x==:+:-==-:+=</span>
+                                 <span class="v0">=+-+=x=-++=:+=+:-x-+=</span>
+                             <span class="v0">+</span>   <span class="v1">*</span> <span class="v0">+==x:x+-++++-=x+=</span> <span class="v2">W</span>   <span class="v0">x</span>
+                         <span class="v0">:+x==+:-+</span>   <span class="v1">*</span> <span class="v0">++x-++=xx</span> <span class="v2">M</span>   <span class="v0">xx===++=-</span>
+                     <span class="v0">++==+:-=:=+==+=:+</span>   <span class="v1">M</span> <span class="v0">+</span> <span class="v2">M</span>   <span class="v0">:x==x=:+x+++x=::-</span>
+                 <span class="v1">%</span> <span class="v0">++x:==:+x-==+=+=+:x=+</span> <span class="v2">M</span>   <span class="v1">*</span> <span class="v0">x+x+++x+x=+=++x-+:===</span> <span class="v2">@</span>
+             <span class="v0">+xx+=</span>   <span class="v1">#</span> <span class="v0">++=+--+=++:=x</span> <span class="v2">W</span>   <span class="v0">++===</span>   <span class="v1">%</span> <span class="v0">x:-x+==:++=++</span> <span class="v2">@</span>   <span class="o0">+++=%</span>
+         <span class="v0">+::x+:--:=++=</span>   <span class="v1">%</span> <span class="v0">-::x-</span> <span class="v2">M</span>   <span class="v0">+::-=x::-++=x</span>   <span class="v1">#</span> <span class="v0">=+++=</span> <span class="v2">W</span>   <span class="o0">%xxxx+=+%=+%x</span>
+     <span class="v0">:==:=:+x+:++x=++:+:+x</span>       <span class="v0">+:++x:-+:+-+x:=++-+==</span>       <span class="o0">+++x++++++x%x%++x++xx</span>
+   <span class="v1">XXx</span> <span class="v0">=++++---:=:++xxx:</span> <span class="v2">8</span>   <span class="v0">-</span>   <span class="v1">X</span> <span class="v0">:-:=+==+++++x++-=</span> <span class="v2">#</span>   <span class="v0">+</span> <span class="o1">**W</span> <span class="o0">=+x+=++x=+=++=%+=</span> <span class="o2">Q#Q</span>
+   <span class="v1">###MXM#</span> <span class="v0">x=-+x+=-=</span> <span class="v2">M</span>   <span class="v0">x+==++:=:</span>   <span class="v1">M</span> <span class="v0">=x+=:=xx-</span> <span class="v2">#</span>   <span class="v0">=++++</span> <span class="o1">@#*#@%M</span> <span class="o0">x=xxx%xxx</span> <span class="o2">888Q@@@</span>
+   <span class="v1">*#*X%**#*#x</span> <span class="v0">=</span> <span class="v2">M</span>   <span class="v0">++=+++=+=+:--x+x-</span>   <span class="v1">X</span> <span class="v0">:</span> <span class="v2">@</span>   <span class="v0">x+x:=x+x+</span> <span class="o1">M#M%#W*M*%*</span> <span class="o0">x</span> <span class="o2">8@Q888#@#8@</span>
+   <span class="v1">x*%*#%%X%M##</span>  <span class="v1">X</span> <span class="v0">+:-+=+::-=++++:x+++=+</span> <span class="v2">@</span>   <span class="v1">*</span> <span class="v0">=x+x=x=:--:</span> <span class="o1">M*@@%MWW@#@%</span> <span class="o2">@@#8@@@#8@@@</span>
+   <span class="v1">%#*#*MX#X%**</span>  <span class="v1">%M#X*</span> <span class="v0">=+::++=+--+=x</span> <span class="v2">8</span>   <span class="v0">x=-x-</span>   <span class="v1">#</span> <span class="v0">:=+====</span> <span class="o1">WM#@@#MWM@%@</span> <span class="o2">@#8@8@@Q8@@#</span>
+   <span class="v1">X%#*#MX##xM*</span>  <span class="v1">#%X#M%xMM</span> <span class="v0">+=++=</span> <span class="v2">#</span>   <span class="v0">xx=+:=:=++++-</span>   <span class="v1">*</span> <span class="v0">+++</span> <span class="o1">#MM%*M%M@%@M</span> <span class="o2">@8@@Q#8@8@@@</span>
+    <span class="v1">*%*##M%**MM</span>  <span class="v1">%##xM#xxX%*#</span>    <span class="v0">=-==-x+-+=+-==+x=+++=</span>      <span class="o1">#*#*%**#%%@</span> <span class="o2">@8@Q8@#@@8#</span>
+        <span class="v1">%#M*M##</span>  <span class="v1">#%MxXMx**XxM</span>  <span class="v1">#*x</span> <span class="v0">++:++x=+=+++x+x:=</span> <span class="v2">@#8</span>  <span class="v2">@@@</span>   <span class="o1">MW#@%M*</span> <span class="o2">Q#@8@Q@</span>
+   <span class="v1">%X%</span> <span class="v0">=-</span>   <span class="v1">#xM</span>  <span class="v1">*#*#M#%*##XX</span>  <span class="v1">##M#*##</span> <span class="v0">++=-=:++:</span> <span class="v2">W@M88WM</span>  <span class="v2">@@8#@W#</span>   <span class="o1">*M%</span> <span class="o2">@8@</span>   <span class="v0">++</span> <span class="v2">@#@</span>
+   <span class="v1">*M##*%%</span> <span class="v0">+-</span>    <span class="v1">xM#*M*xX*#*x</span>  <span class="v1">M#%#M%**#xX</span> <span class="v0">x</span> <span class="v2">8@8@@8@W@@@</span>  <span class="v2">#M8@#WM##MM</span>     <span class="v0">+=</span> <span class="v2">W#@#M@#</span>
+   <span class="v1">##X*%M*x%#X</span> <span class="v0">+</span>    <span class="v1">%#*M####X</span>  <span class="v1">##*Xxx##M*#%</span> <span class="v2">8MM@8#W#8M8@</span>  <span class="v2">W#8#@MM##</span>    <span class="v0">=</span> <span class="v2">M#M8@W#WMW8</span>
+   <span class="v1">*X*#*M##%*Xx</span>  <span class="v1">%</span> <span class="v0">=+</span>   <span class="v1">%#*xx</span>  <span class="v1">M*##*%x%X#x#</span> <span class="v2">@MM@W##WW8MW</span>  <span class="v2">MM#@@</span>   <span class="v0">:-</span> <span class="v2">@</span>  <span class="v2">M@MW8@M8MM@W</span>
+   <span class="v1">#M%%#M*MXM##</span>  <span class="v1">M#M##</span> <span class="v0">+x</span>   <span class="v1">#</span>  <span class="v1">%##X%%xX#M#x</span> <span class="v2">W@M@8W#WW#M@</span>  <span class="v2">M</span>   <span class="v0">x:</span> <span class="v2">W@MWM</span>  <span class="v2">#@M@8@M8W@8#</span>
+   <span class="v1">#XxXM%*%*X#X</span>  <span class="v1">*%%x*#x#X</span> <span class="v0">x=</span>   <span class="v1">M%Mxx##X*x%</span> <span class="v2">M8WM@@M8M8#</span>   <span class="v0">+=</span> <span class="v2">@8WM8#8#M</span>  <span class="v2">@@M@@#M#MM@@</span>
+    <span class="v1">Mx#M#X%%#x*</span>  <span class="v1">##x#Xx*x*xXX</span>       <span class="v1">#%*%%#%</span> <span class="v2">W8#W@@@</span>       <span class="v2">#8M@#M@#@W8M</span>  <span class="v2">#@MMM@@M#M#</span>
+        <span class="v1">%X**x##</span>  <span class="v1">%Xxx#M%XX#MX</span>  <span class="v1">MxX</span> <span class="v0">-=</span>   <span class="v1">Xx%</span> <span class="v2">@#8</span>   <span class="v0">+:</span> <span class="v2">WM@</span>  <span class="v2">@WM8@W#8MMW@</span>  <span class="v2">8#WWW@8</span>
+   <span class="v1">#M#</span> <span class="v0">+=</span>   <span class="v1">x#M</span>  <span class="v1">#XxXM#MM%X*#</span>  <span class="v1">**M###*</span> <span class="v0">++</span>     <span class="v0">+:</span> <span class="v2">MM#@8@8</span>  <span class="v2">@@M@@W@@@@MM</span>  <span class="v2">@8M</span>   <span class="v0">+x</span> <span class="v2">MMW</span>
+   <span class="v1">X*#x#X#</span> <span class="v0">+-</span>    <span class="v1">MXX##XX%xX%#</span>  <span class="v1">xX*X#X*M#x*</span> <span class="v0">=</span> <span class="v2">8@@MM@#8@@M</span>  <span class="v2">W#8@8@@M@8MW</span>    <span class="v0">=+</span> <span class="v2">WW8M@MW</span>
+   <span class="v1">X*##*##*#xM</span> <span class="v0">-</span>    <span class="v1">X*#M#X##x</span>  <span class="v1">**#xM#x*#M##</span> <span class="v2">8MM@8MM@@@@W</span>  <span class="v2">@@##MMM@@</span>    <span class="v0">:</span> <span class="v2">@MWMMMWMWM8</span>
+   <span class="v1">%X###*x#**X%</span>  <span class="v1">*</span> <span class="v0">++</span>   <span class="v1">x%%x#</span>  <span class="v1">MM*##%%xXMXx</span> <span class="v2">@8@M@M@#@##@</span>  <span class="v2">@##@@</span>   <span class="v0">x=</span> <span class="v2">#</span>  <span class="v2">@#M8W@M###@M</span>
+   <span class="v1">#xM*###%M#x%</span>  <span class="v1">#%#*#</span> <span class="v0">++</span>   <span class="v1">x</span>  <span class="v1">#M######*M#X</span> <span class="v2">W8MM88M@M8M8</span>  <span class="v2">#</span>   <span class="v0">-:</span> <span class="v2">WW@@M</span>  <span class="v2">#M8M8@M#8#@@</span>
+   <span class="v1">*M%M%%%####*</span>  <span class="v1">#M#M%x#%#</span> <span class="v0">++</span>   <span class="v1">X*#Mx#*M%#*</span> <span class="v2">WM@WM@W88WM</span>   <span class="v0">=:</span> <span class="v2">##MMWMMMM</span>  <span class="v2">M8MM#M#@M#@M</span>
+    <span class="v1">X%#xM#*%#x%</span>  <span class="v1">#*#*#%x**#**</span>       <span class="v1">**M%X*%</span> <span class="v2">M@@@##@</span>       <span class="v2">WMW@@@8W@WM#</span>  <span class="v2">@W@@#MMW#M@</span>
+        <span class="v1">#X##*#M</span>  <span class="v1">M#*%#X#%xxM%</span>  <span class="v1">%##</span> <span class="v0">-=</span>   <span class="v1">X#X</span> <span class="v2">M@#</span>   <span class="v0">+-</span> <span class="v2">MMW</span>  <span class="v2">M##@@MM@@MMW</span>  <span class="v2">#M@MMMW</span>
+            <span class="v1">#X#</span>  <span class="v1">**#%XMXM###x</span>  <span class="v1">%#%X*#M</span> <span class="v0">==</span>     <span class="v0">++</span> <span class="v2">8#MW#MM</span>  <span class="v2">MM8@@8MMM8MM</span>  <span class="v2">M#@</span>
+                 <span class="v1">######x%Xx*x</span>  <span class="v1">#*X#X#M%#*X</span> <span class="v0">x</span> <span class="v2">8@@MM8@8MW#</span>  <span class="v2">#WM88MM8M#WM</span>
+                    <span class="v1">MXXM%%x#x</span>  <span class="v1">#MM*Mx**%xM#</span> <span class="v2">W##M@#MWWM@M</span>  <span class="v2">W#MM@MM@@</span>
+                        <span class="v1">%x%MX</span>  <span class="v1">MX%x#%X#xM%X</span> <span class="v2">8#M@8@MMMW@M</span>  <span class="v2">WW8#@</span>
+                            <span class="v1">x</span>  <span class="v1">X%XMx##MxX#x</span> <span class="v2">@M#W@@MM@WM#</span>  <span class="v2">8</span>
+                                <span class="v1">x##X#**Xx**</span> <span class="v2">W8W@8#@M#MW</span>
+                                    <span class="v1">XxMMxM#</span> <span class="v2">M8@#@MW</span>
+                                        <span class="v1">MxX</span> <span class="v2">M@M</span></pre>
+  </div>
+</div>
+<div class="stage">
+  <div>
+    <h2>Right tool. Wrong refund.</h2>
+    <p id="explanation">Pick a scorer to see what it catches across nine synthetic edits.</p>
+  </div>
+  <div class="choices" id="modes" role="group" aria-label="Scoring rule"></div>
+</div>
+
 <div class="meter" aria-hidden="true"><div id="bar"></div></div>
 <div class="foot" aria-live="polite"><span class="ok" id="caught"></span><span id="total"></span><span class="miss" id="survived"></span></div>
 <nav aria-label="Filter results">
@@ -26,26 +215,52 @@ aside{background:#20221e;color:white;padding:24px;border-radius:14px;position:st
 <select id="filter" aria-label="Outcome"><option value="">All edits</option><option value="survived">Survived</option><option value="caught">Caught</option></select>
 <span id="count"></span></nav>
 <section><div id="list"></div><aside role="region" aria-label="Edit details" aria-live="polite"><h2 id="name"></h2><p id="reason"></p><pre id="detail"></pre></aside></section>
-<footer>Mutation sensitivity is not model accuracy. These results describe a fixed set of edited examples. No tools were executed by the mutation engine.</footer>
+<details id="install">
+  <summary>Run the same test locally</summary>
+  <p>Use Python 3.10 or newer in a fresh virtual environment. Install the GitHub release, run the synthetic example, then open refund.html in a browser.</p>
+  <pre id="commands">python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-1.0.0-py3-none-any.whl
+evalmutant refund --compare exact --show --html refund.html</pre>
+  <button id="copy-command">Copy commands</button>
+  <p>The command compares Route only with Exact JSON. For the Amount check, see the <a href="https://github.com/ash1sh95/evalmutant/blob/main/scripts/build_demo.py">Python example</a>. No model calls or live refunds.</p>
+</details>
+<footer>
+  <p>This replay measures sensitivity to edits, not model accuracy. A changed value may be acceptable. Review the contract before tightening a test.</p>
+  <a href="https://ash1sh95.github.io/">Ashish Arun</a> · <a href="https://github.com/ash1sh95/evalmutant/blob/main/LICENSE-NOTES.md">Free and non-monetized</a> · MIT License
+</footer>
+
 <noscript>Enable JavaScript to explore the saved results, or use the Markdown report.</noscript>
 </main>
-<script type="application/json" id="payload">{"cases": 1, "caught": 2, "survived": 7, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}, {"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12501}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42_edited", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42"}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD_edited"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_citation:0", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": []}}, {"case": "refund", "mutation": "change_citation:0", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7_edited"]}}], "example": "refund", "comparison": {"cases": 1, "caught": 9, "survived": 0, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught"}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "caught"}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "caught"}, {"case": "refund", "mutation": "drop_citation:0", "status": "caught"}, {"case": "refund", "mutation": "change_citation:0", "status": "caught"}], "scorer": "exact"}, "primary": "route"}</script>
+<script type="application/json" id="payload">{"cases": 1, "caught": 2, "survived": 7, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}, {"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12501}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42_edited", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42"}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD_edited"}, "citations": ["policy-7"]}}, {"case": "refund", "mutation": "drop_citation:0", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": []}}, {"case": "refund", "mutation": "change_citation:0", "status": "survived", "before": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7"]}, "after": {"calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}], "fields": {"currency": "USD"}, "citations": ["policy-7_edited"]}}], "example": "refund", "amount": {"cases": 1, "caught": 4, "survived": 5, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught"}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "survived"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "survived"}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "survived"}, {"case": "refund", "mutation": "drop_citation:0", "status": "survived"}, {"case": "refund", "mutation": "change_citation:0", "status": "survived"}]}, "comparison": {"cases": 1, "caught": 9, "survived": 0, "results": [{"case": "refund", "mutation": "drop_tool:0", "status": "caught"}, {"case": "refund", "mutation": "repeat_tool:0", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "change_arg:/calls/0/arguments/order", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/amount_cents", "status": "caught"}, {"case": "refund", "mutation": "drop_arg:/calls/0/arguments/order", "status": "caught"}, {"case": "refund", "mutation": "change_field:/fields/currency", "status": "caught"}, {"case": "refund", "mutation": "drop_citation:0", "status": "caught"}, {"case": "refund", "mutation": "change_citation:0", "status": "caught"}], "scorer": "exact"}, "primary": "route"}</script>
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent),reports=[data];
-if(data.example==='refund'){
- document.title='EvalMutant | Test your AI tests';
- textExample();
+reports.push(data.amount, data.comparison);
+const labels = ['Route only', 'Amount', 'Exact JSON'];
+const rules = [
+  'Check tool names only. A $125.01 refund passes even though the customer should receive $125.00.',
+  'Check tool names and the amount in cents. This catches the extra cent but still accepts the wrong order ID.',
+  'Compare every field. This catches all nine edits, but can reject valid alternatives in less rigid tasks.'
+];
+function syncCube(row) {
+  const image = document.querySelector('.illustration');
+  const caught = row?.status === 'caught';
+  image.classList.toggle('aligned', caught);
+  image.setAttribute('aria-label', !row ? 'ASCII cube' : caught ?
+    'Orange block in place: selected edit caught' : 'Orange block out of place: selected edit missed');
+  text('explanation', rules[mode]);
 }
-function textExample(){
- document.getElementById('headline').textContent='Right tool. Wrong refund.';
- document.getElementById('intro').textContent='Would your test catch a one-cent mistake? Switch between two scorers on nine synthetic edits. Route checks tool names. Exact checks every field, which is useful for fixed JSON but too strict for many real answers.';
- const group=document.createElement('div');group.className='choices';
- for(const [label,href] of [['Get the skill','https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip'],['Install the CLI','https://github.com/ash1sh95/evalmutant#quickstart'],['GitHub ↗','https://github.com/ash1sh95/evalmutant']]){
- const a=document.createElement('a');a.textContent=label;a.href=href;group.append(a)
- }
- group.style.gap='18px';document.querySelector('header a').replaceWith(group);
-}
-if(data.comparison)reports.push(data.comparison);
+$('install-link').onclick = () => { $('install').open = true };
+if(location.hash === '#install') $('install').open = true;
+$('copy-command').onclick = async function () {
+  try {
+    await navigator.clipboard.writeText($('commands').textContent);
+    this.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren($('commands'));
+    this.textContent = 'Commands selected. Copy manually';
+  }
+  setTimeout(() => { this.textContent = 'Copy commands' }, 3500);
+};
+
 let mode=0,selected=0;
 const text=(id,value)=>$(id).textContent=value;
 const make=(tag,value,cls='')=>{const n=document.createElement(tag);n.textContent=value;n.className=cls;return n};
@@ -54,10 +269,10 @@ const titles=['Omit the refund call','Repeat the refund call','Change the amount
 const labelFor=(row,i)=>data.example==='refund'?titles[i]:row.case;
 if('regressions' in data)$('filter').add(new Option('New survivors ('+reg.size+')','new'));
 reports.forEach((r,i)=>{
-const b=make('button',data.example==='refund'?(i?'Exact JSON':'Route only'):(i?r.scorer:data.primary));b.onclick=()=>{mode=i;draw()};$('modes').append(b)
+const b=make('button',data.example==='refund'?labels[i]:(i?r.scorer:data.primary));b.onclick=()=>{mode=i;draw()};$('modes').append(b)
 });
 function show(i){
-selected=i;
+selected=i;syncCube(reports[mode].results[i]);
 for(const el of $('list').children)el.setAttribute('aria-current',String(Number(el.dataset.id)===i));
 const row=reports[mode].results[i],source=data.results[i],detail=$('detail');detail.replaceChildren();
 text('name',data.example==='refund'?titles[i]:row.case+' / '+row.mutation);
@@ -84,7 +299,7 @@ b.onclick=()=>{show(i);if(innerWidth<=760)document.querySelector('aside').scroll
 });
 text('count',list.children.length+' shown');
 if(list.children.length)show([...list.children].some(b=>Number(b.dataset.id)===selected)?selected:Number(list.firstChild.dataset.id));
-else{text('name','No matching edits');text('reason','Change the filter or clear your search.');text('detail','')}
+else{syncCube(null);text('name','No matching edits');text('reason','Change the filter or clear your search.');text('detail','')}
 }
 $('find').oninput=draw;$('filter').onchange=draw;selected=Math.max(0,data.results.findIndex(r=>r.status==='survived'));draw();
 </script></body></html>
