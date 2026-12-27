@@ -50,6 +50,10 @@ if (gallery) {
     );
   }
   function fromHash() {
+    if (full && ["#gate", "#kit"].includes(location.hash)) {
+      location.replace("./ideas.html" + location.hash);
+      return;
+    }
     select(
       Math.max(
         0,

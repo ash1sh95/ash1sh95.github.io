@@ -10,6 +10,7 @@ export default defineConfig({
       input: [
         "index",
         "work",
+        "ideas",
         "about",
         "open-source",
         "lab",
