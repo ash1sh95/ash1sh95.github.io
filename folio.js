@@ -1,4 +1,6 @@
 import "./portrait.js";
+import "./showcase.css";
+import "./showcase.js";
 const legacy = {
   "#projects": "work",
   "#open-source": "open-source",

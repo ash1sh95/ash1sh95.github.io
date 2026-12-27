@@ -126,94 +126,60 @@
       </button>
     </header>
     <main class="wrap">
-      <section class="page">
+      <section class="page split">
         <div>
-          <div class="kicker">GM Financial · Case study</div>
-          <h1>
-            What belongs in a shared AI platform<span class="orange">?</span>
-          </h1>
+          <div class="kicker">GM Financial</div>
+          <h1>Shared AI infrastructure<span class="orange">.</span></h1>
           <p class="lead">
-            Product teams know what a good answer looks like. My job was to make
-            sure they could test it, control access to data and deploy it
-            consistently.
+            I designed a GenAI framework that cut time to market for AI features
+            by 40% across three product teams.
           </p>
         </div>
+        <img
+          class="stack"
+          src="./showcase/framework.webp"
+          alt="Three amber layers aligned on common supports"
+        />
       </section>
       <section class="block">
-        <h2>The decision</h2>
+        <h2>What to share</h2>
         <div>
           <p class="lead">
-            I standardized the parts that every team needs to get right. Each
-            team kept ownership of what its model should do.
+            Teams define what a good answer looks like. The platform gives them
+            a consistent way to test and ship it.
           </p>
-          <p>
-            I designed a GenAI reference framework for three or more product
-            teams at GM Financial. It brought model evaluation, security and
-            infrastructure standards into one place. The result was a 40%
-            reduction in time to market for AI features.
-          </p>
-        </div>
-      </section>
-      <section class="block">
-        <h2>What I standardized</h2>
-        <div>
           <article>
-            <h3>Evaluation before release</h3>
+            <h3>Evaluation</h3>
             <p>
-              A good answer depends on the use case. A shared evaluation process
-              lets teams compare a proposed change against their own examples. I
-              led the comparison of DSPy and LangChain that led us to adopt DSPy
-              for complex agent workflows.
+              I led the comparison that led us to choose DSPy over LangChain for
+              complex agent workflows. Teams can compare changes against
+              examples from their own use case.
             </p>
           </article>
           <article>
-            <h3>Access at the tool boundary</h3>
+            <h3>Permissions</h3>
             <p>
-              An agent can propose a function call. That proposal alone
-              shouldn’t confer permission. I work with Unity Catalog functions
-              to define the tools agents can use and with approval policies to
-              decide which calls require a person.
+              Unity Catalog functions define which tools an agent can use. A
+              separate policy determines when a person must approve a call.
             </p>
           </article>
           <article>
-            <h3>Repeatable deployment</h3>
+            <h3>Deployment</h3>
             <p>
-              I used infrastructure as code to make Azure resources
-              reproducible. For agents, I work with Databricks Model Serving and
-              MLflow to connect deployment decisions to evaluation results.
+              I used Terraform to reproduce Azure infrastructure. Databricks
+              Model Serving and MLflow connect model deployments to their
+              evaluation results.
             </p>
           </article>
-        </div>
-      </section>
-      <section class="block">
-        <h2>Teaching the platform</h2>
-        <div>
-          <p>
-            As a founding member of our Databricks Center of Excellence, I
-            helped train more than 500 colleagues on Databricks, machine
-            learning and generative AI. That work put me on both sides of the
-            framework: designing the standards and explaining them to people who
-            use them.
-          </p>
-        </div>
-      </section>
-      <section class="block">
-        <h2>A public example</h2>
-        <div>
-          <p>
-            My independent agent-control-plane project illustrates one of these
-            decisions. The lab uses synthetic examples and no company systems or
-            data.
-          </p>
-          <a class="next" href="lab.html"
-            >Try the policy gate
+          <a class="next" href="./lab.html"
+            >Try an independent policy simulation
             <svg
               class="ico"
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="1.7"
               stroke-linecap="round"
               stroke-linejoin="round"
             >

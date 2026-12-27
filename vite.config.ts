@@ -7,9 +7,15 @@ export default defineConfig({
   base: "./",
   build: {
     rollupOptions: {
-      input: ["index", "work", "about", "open-source", "lab", "platform"].map(
-        (name) => name + ".html",
-      ),
+      input: [
+        "index",
+        "work",
+        "about",
+        "open-source",
+        "lab",
+        "platform",
+        "evaluation",
+      ].map((name) => name + ".html"),
     },
   },
 });

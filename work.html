@@ -117,266 +117,283 @@
       </button>
     </header>
     <main class="wrap">
-      <section class="page split">
-        <div>
-          <div class="kicker">Selected work</div>
-          <h1>One platform for three teams<span class="orange">.</span></h1>
-          <p class="lead">
-            At GM Financial, I designed a shared GenAI framework that cut the
-            time to ship AI features by 40%.
-          </p>
-          <a class="next" href="platform.html"
-            >Read the case study
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-          ></a>
+      <section
+        class="deck large"
+        id="work"
+        aria-label="Project carousel"
+        aria-roledescription="carousel"
+        tabindex="0"
+      >
+        <div class="deckhead">
+          <h1>Selected work<span class="orange">.</span></h1>
+          <div class="controls">
+            <output aria-live="polite">01 / 05</output
+            ><button aria-label="Previous project" data-step="-1">
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg></button
+            ><button aria-label="Next project" data-step="1">
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <svg
-          class="stack"
-          viewBox="0 0 560 410"
-          role="img"
-          aria-label="Three layers of an AI platform connected by data paths"
-        >
-          <defs>
-            <pattern
-              id="grid"
-              width="16"
-              height="16"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="8" cy="8" r="1.4" fill="#c4c1b9" />
-            </pattern>
-          </defs>
-          <rect width="560" height="410" fill="url(#grid)" />
-          <g
-            fill="none"
-            stroke="#252621"
-            stroke-width="2"
-            stroke-linejoin="round"
+        <div class="rail">
+          <article
+            class="project mutant"
+            aria-label="1 of 5: EvalMutant"
+            data-index="0"
           >
-            <path
-              d="M12 78l104 52v84l102 51m-202-2 102 51 73-36m192-88 87-44V90l76-38M340 304l96 48 85-43"
-            />
-            <g transform="translate(0 126)">
-              <path fill="#393b36" d="M105 125v22l175 87 175-87v-22" />
-              <path fill="#1f211e" d="M105 125l175-87 175 87-175 87z" />
-              <path d="M280 212v22" />
-              <path stroke="white" d="M302 211l36-18m8-4 5-2" />
-            </g>
-            <g transform="translate(0 64)">
-              <path fill="#deded7" d="M105 125v22l175 87 175-87v-22" />
-              <path fill="#f9f8f4" d="M105 125l175-87 175 87-175 87z" />
-              <path d="M280 212v22" />
-              <path stroke="#1b1c19" d="M302 211l36-18m8-4 5-2" />
-            </g>
-            <g transform="translate(0 2)">
-              <path fill="#e44b17" d="M105 125v22l175 87 175-87v-22" />
-              <path fill="#ff612b" d="M105 125l175-87 175 87-175 87z" />
-              <path d="M280 212v22" />
-              <path stroke="#1b1c19" d="M302 211l36-18m8-4 5-2" />
-            </g>
-            <path
-              stroke="#fff"
-              stroke-width="7"
-              d="M235 122l45-22 45 22-45 22zM235 135l45 22 45-22M235 148l45 22 45-22"
-            />
-            <circle cx="12" cy="78" r="7" fill="#ff612b" />
-            <circle cx="16" cy="263" r="7" fill="#ff612b" />
-            <circle cx="546" cy="52" r="7" fill="#ff612b" />
-            <circle cx="521" cy="309" r="7" fill="#ff612b" />
-          </g>
-        </svg>
-      </section>
-      <section class="block">
-        <h2>Independent projects</h2>
-        <div>
-          <a class="line" href="https://github.com/ash1sh95/agent-control-plane"
-            ><div>
-              <div class="tag">Python · Agent governance</div>
-              <h3>Should this agent be allowed to act?</h3>
+            <a
+              class="artlink"
+              href="./evaluation.html#study"
+              aria-label="Explore results"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/mutant.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3><a href="./evaluation.html#study">EvalMutant</a></h3>
+              <div class="sub">47 controlled changes · Python</div>
               <p>
-                I put a policy check between the model and its tools. The gate
-                catches duplicate calls, limits usage and sends sensitive
-                actions to a human for approval.
+                Would your agent test pass a wrong answer? I built a CLI that
+                tests the scorer itself.
               </p>
-              <code>agent-control-plane</code>
+              <div class="links">
+                <a class="btn" href="./evaluation.html#study"
+                  >Explore results
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a class="inline" href="https://github.com/ash1sh95/evalmutant"
+                  >Source ↗</a
+                >
+              </div>
             </div>
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a
-            class="line"
-            href="https://github.com/ash1sh95/databricks-agent-kit"
-            ><div>
-              <div class="tag">Databricks · MLflow</div>
-              <h3>A Databricks agent you can test offline</h3>
+          </article>
+          <article
+            class="project gate"
+            aria-label="2 of 5: Agent Control Plane"
+            data-index="1"
+          >
+            <a
+              class="artlink"
+              href="./lab.html"
+              aria-label="Try the gate"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/gate.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3><a href="./lab.html">Agent Control Plane</a></h3>
+              <div class="sub">17 policy cases · Python</div>
+              <p>Decide whether an agent can act before it calls a tool.</p>
+              <div class="links">
+                <a class="btn" href="./lab.html"
+                  >Try the gate
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a
+                  class="inline"
+                  href="https://github.com/ash1sh95/agent-control-plane"
+                  >Source ↗</a
+                >
+              </div>
+            </div>
+          </article>
+          <article
+            class="project unity"
+            aria-label="3 of 5: Unity Catalog"
+            data-index="2"
+          >
+            <a
+              class="artlink"
+              href="./open-source.html"
+              aria-label="Inspect the fixes"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/unity.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3><a href="./open-source.html">Unity Catalog</a></h3>
+              <div class="sub">5 merged fixes · Open source</div>
               <p>
-                The agent loop, tools and evaluation harness run without a
-                workspace. Replace the mocks with Model Serving and Unity
-                Catalog functions when you deploy.
+                A one-hour lookback became 47 hours. I traced the error from
+                Python to SQL.
               </p>
-              <code>databricks-agent-kit</code>
+              <div class="links">
+                <a class="btn" href="./open-source.html"
+                  >Inspect the fixes
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a
+                  class="inline"
+                  href="https://github.com/unitycatalog/unitycatalog/pull/2092"
+                  >Pull request ↗</a
+                >
+              </div>
             </div>
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a
-            class="line"
-            href="https://github.com/ash1sh95/dspy-observability-dashboard"
-            ><div>
-              <div class="tag">DSPy · MLflow</div>
-              <h3>Where did the time and tokens go?</h3>
+          </article>
+          <article
+            class="project framework"
+            aria-label="4 of 5: GenAI Framework"
+            data-index="3"
+          >
+            <a
+              class="artlink"
+              href="./platform.html"
+              aria-label="Read the case study"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/framework.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3><a href="./platform.html">GenAI Framework</a></h3>
+              <div class="sub">40% less time to launch · GM Financial</div>
               <p>
-                I use MLflow traces to break down cost, latency and errors
-                across a DSPy pipeline. A slow request becomes a sequence of
-                calls you can inspect.
+                Three product teams share evaluation, access and deployment
+                standards.
               </p>
-              <code>dspy-observability-dashboard</code>
+              <div class="links">
+                <a class="btn" href="./platform.html"
+                  >Read the case study
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
             </div>
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a
-            class="line"
-            href="https://github.com/ash1sh95/databricks-insight-agent"
-            ><div>
-              <div class="tag">System tables · DSPy</div>
-              <h3>Monitoring Databricks with agents</h3>
+          </article>
+          <article
+            class="project kit"
+            aria-label="5 of 5: Databricks Agent Kit"
+            data-index="4"
+          >
+            <a
+              class="artlink"
+              href="./evaluation.html#examples"
+              aria-label="Replay the tests"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/kit.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3>
+                <a href="./evaluation.html#examples">Databricks Agent Kit</a>
+              </h3>
+              <div class="sub">Offline evaluation · MLflow</div>
               <p>
-                Specialized agents query Databricks system tables to investigate
-                platform activity. The project pairs their analysis with
-                evaluation and access controls.
+                Three deliberately wrong outputs pass a basic test. See what
+                catches them.
               </p>
-              <code>databricks-insight-agent</code>
+              <div class="links">
+                <a class="btn" href="./evaluation.html#examples"
+                  >Replay the tests
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                ><a
+                  class="inline"
+                  href="https://github.com/ash1sh95/databricks-agent-kit"
+                  >Source ↗</a
+                >
+              </div>
             </div>
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a class="line" href="https://github.com/ash1sh95/azure-agentic-rag"
-            ><div>
-              <div class="tag">Azure OpenAI · LangChain</div>
-              <h3>Retrieval on Azure</h3>
-              <p>
-                A question goes through a router before retrieval. The model can
-                call tools to find context and use it to compose an answer.
-              </p>
-              <code>azure-agentic-rag</code>
-            </div>
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a
-            class="line"
-            href="https://github.com/ash1sh95/TOON-JSON-comparison"
-            ><div>
-              <div class="tag">Python · Tokenization</div>
-              <h3>What does a data format cost an LLM?</h3>
-              <p>
-                I compared token counts for the same information in TOON and
-                JSON to measure how much of a prompt goes toward the format
-                itself.
-              </p>
-              <code>TOON-JSON-comparison</code>
-            </div>
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a
-            class="next"
-            href="https://github.com/ash1sh95/awesome-databricks-genai"
-            >My Databricks GenAI reading list
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" /></svg
-          ></a>
+          </article>
         </div>
-      </section>
-      <section class="block">
-        <h2>Inside the control plane</h2>
-        <div>
-          <p>
-            Try the same tool call twice, then ask the agent to send a report.
-            Each decision leaves a trace.
-          </p>
-          <a class="next" href="lab.html"
-            >Open the lab
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-          ></a>
+        <div class="thumbs">
+          <button data-goto="0" aria-label="Show EvalMutant">
+            <img src="./showcase/mutant.webp" alt="" />EvalMutant</button
+          ><button data-goto="1" aria-label="Show Agent Control Plane">
+            <img src="./showcase/gate.webp" alt="" />Agent Control Plane</button
+          ><button data-goto="2" aria-label="Show Unity Catalog">
+            <img src="./showcase/unity.webp" alt="" />Unity Catalog</button
+          ><button data-goto="3" aria-label="Show GenAI Framework">
+            <img src="./showcase/framework.webp" alt="" />GenAI Framework</button
+          ><button data-goto="4" aria-label="Show Databricks Agent Kit">
+            <img src="./showcase/kit.webp" alt="" />Databricks Agent Kit
+          </button>
         </div>
       </section>
     </main>

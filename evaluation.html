@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent evaluation replay | Ashish Arun</title>
+    <meta
+      name="description"
+      content="Replay three controlled failures in a Databricks agent evaluation."
+    />
+    <meta name="author" content="Ashish Arun" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <link rel="canonical" href="https://ash1sh95.github.io/evaluation.html" />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:url"
+      content="https://ash1sh95.github.io/evaluation.html"
+    />
+    <meta property="og:title" content="Agent evaluation replay | Ashish Arun" />
+    <meta
+      property="og:description"
+      content="Replay three controlled failures in a Databricks agent evaluation."
+    />
+    <meta
+      property="og:image"
+      content="https://ash1sh95.github.io/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Agent evaluation replay | Ashish Arun"
+    />
+    <meta
+      name="twitter:description"
+      content="Replay three controlled failures in a Databricks agent evaluation."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ash1sh95.github.io/og-image.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ashish Arun",
+        "jobTitle": "Technical Principal, Data & AI",
+        "worksFor": { "@type": "Organization", "name": "GM Financial" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX"
+        },
+        "email": "ashish1995@gmail.com",
+        "url": "https://ash1sh95.github.io/",
+        "sameAs": [
+          "https://github.com/ash1sh95",
+          "https://www.linkedin.com/in/ashish-a/"
+        ],
+        "knowsAbout": [
+          "Databricks",
+          "Unity Catalog",
+          "Agent governance",
+          "LLM evaluation",
+          "DSPy",
+          "MLflow",
+          "Data platforms"
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22buddy%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%23f54e16%22%20d%3D%22M3%201h2v2h4V1h2v2h1v2h1v1h1v4h-2V8h-1v3H9v-1H5v1H3V8H2v2H0V6h1V5h1V3h1zM1%2011h3v1H1zm9%200h3v1h-3z%22%2F%3E%3Cpath%20class%3D%22eyes%22%20fill%3D%22%231b1c19%22%20d%3D%22M4%205h2v2H4zm4%200h2v2H8z%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="./folio.css" />
+    <script type="module" src="./folio.js"></script>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="./index.html"
+        ><svg class="buddy" aria-hidden="true" viewBox="0 0 14 13">
+          <path
+            fill="#f54e16"
+            d="M3 1h2v2h4V1h2v2h1v2h1v1h1v4h-2V8h-1v3H9v-1H5v1H3V8H2v2H0V6h1V5h1V3h1zM1 11h3v1H1zm9 0h3v1h-3z"
+          />
+          <path class="eyes" fill="#1b1c19" d="M4 5h2v2H4zm4 0h2v2H8z" /></svg
+        >Ashish Arun</a
+      >
+      <nav id="nav">
+        <a aria-current="page" href="./work.html">Work</a
+        ><a href="./open-source.html">Open source</a><a href="./lab.html">Lab</a
+        ><a href="./about.html">About</a
+        ><a class="mobile" href="#contact">Contact</a>
+      </nav>
+      <a class="btn outline topcontact" href="#contact"
+        >Get in touch
+        <svg
+          class="ico"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M6 5h13v13" /></svg></a
+      ><button class="menu" aria-controls="nav" aria-expanded="false">
+        Menu
+        <svg
+          class="ico"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 8h20M2 16h20" />
+        </svg>
+      </button>
+    </header>
+    <main class="wrap evaluation">
+      <section id="study" class="study">
+        <div class="study-head">
+          <div>
+            <a class="inline" href="./work.html#mutant">← Selected work</a>
+            <h1>EvalMutant<span class="orange">.</span></h1>
+            <p class="lead">What mistakes will an agent test let through?</p>
+            <p>
+              I changed one number or tool call at a time across eight offline
+              Databricks Agent Kit examples. Both scorers accepted all eight
+              original answers.
+            </p>
+            <div class="links">
+              <a class="btn" href="https://github.com/ash1sh95/evalmutant"
+                >Get the CLI ↗</a
+              ><a
+                class="inline"
+                href="https://github.com/ash1sh95/evalmutant/blob/main/docs/study.md"
+                >Reproduce ↗</a
+              >
+            </div>
+          </div>
+          <img
+            src="./showcase/mutant.webp"
+            alt="One orange piece displaced in a violet cube"
+          />
+        </div>
+        <section class="bench">
+          <div>
+            <h2 id="stat">47 changes</h2>
+            <p id="finding"></p>
+            <div class="switch">
+              <button data-rule="original" aria-pressed="true">Original</button
+              ><button data-rule="exact_route" aria-pressed="false">
+                Exact route
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="legend">
+              <span>✓ Caught</span><span>○ Accepted</span>
+            </div>
+            <div id="matrix"></div>
+            <output id="inspect" aria-live="polite"></output>
+          </div>
+        </section>
+        <p class="note">
+          Each square is a saved test result. Select one to inspect it. Some
+          edits changed incidental values such as retrieval scores. An accepted
+          edit needs review; these counts don’t measure model accuracy.
+        </p>
+      </section>
+      <section id="examples" class="page">
+        <h2>Three mistakes, up close<span class="orange">.</span></h2>
+        <p class="lead">
+          These separate, hand-edited examples also check numeric values against
+          the sample data.
+        </p>
+      </section>
+      <section class="compare">
+        <div class="experiments">
+          <h2>Replay a case</h2>
+          <div id="cases"></div>
+          <p id="description"></p>
+        </div>
+        <div class="results">
+          <div class="switch">
+            <button data-state="clean" aria-pressed="false">Original</button
+            ><button data-state="injected" aria-pressed="true">
+              With error
+            </button>
+          </div>
+          <div aria-live="polite">
+            <h3 id="question"></h3>
+            <div id="expected"></div>
+            <pre id="answer"></pre>
+            <code id="calls"></code>
+            <div class="judges">
+              <div>Kit scorer <b id="simple"></b></div>
+              <div>Exact check <b id="strict"></b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <h2>What changed?</h2>
+        <div>
+          <p>
+            The kit checks for words and expected tools. The stricter check also
+            compares totals and counts with the sample CSVs and requires the
+            exact tool sequence, including no call when a question falls outside
+            the agent’s scope.
+          </p>
+          <p>
+            Both checks accepted the three unchanged outputs. Only the stricter
+            check rejected all three edits. These are selected examples with
+            synthetic data, not a production accuracy estimate. Exact matching
+            also rejects some valid rephrasings.
+          </p>
+          <p>
+            Replay uses saved results from the offline mock agent. The Python
+            script reruns the examples and both scorers against a pinned
+            revision.
+          </p>
+          <a
+            class="next"
+            href="https://github.com/ash1sh95/ash1sh95.github.io/blob/main/research/replay.py"
+            >Reproduce the experiment ↗</a
+          ><br /><a
+            class="next"
+            href="https://github.com/ash1sh95/databricks-agent-kit/tree/bb4863353dbf2572b3cc76aa5169ac043c3d562a"
+            >Inspect the kit ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="row">
+          <h2 class="headline">Let’s talk<span class="orange">.</span></h2>
+          <div>
+            <a class="email" href="mailto:ashish1995@gmail.com"
+              >ashish1995@gmail.com
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><button id="copy" aria-live="polite">Copy</button>
+          </div>
+        </div>
+        <div class="row last">
+          <span>© Ashish Arun · Dallas, TX</span>
+          <div class="social">
+            <a href="https://github.com/ash1sh95"
+              >GitHub
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.linkedin.com/in/ashish-a/"
+              >LinkedIn
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="./resume.html"
+              >Résumé
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

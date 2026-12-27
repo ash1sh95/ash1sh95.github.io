@@ -1,0 +1,487 @@
+{
+  "revision": "bb4863353dbf2572b3cc76aa5169ac043c3d562a",
+  "original": {
+    "cases": 8,
+    "caught": 9,
+    "survived": 38,
+    "results": [
+      {
+        "case": "billing-total",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:4",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:4",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:1",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "unknown-question",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "repeat_tool:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "extra_tool:0",
+        "status": "survived"
+      }
+    ]
+  },
+  "exact_route": {
+    "cases": 8,
+    "caught": 24,
+    "survived": 23,
+    "results": [
+      {
+        "case": "billing-total",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "number:4",
+        "status": "survived"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-total",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "number:4",
+        "status": "survived"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "billing-service-split",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-list",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "failed-jobs-count",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:1",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:2",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "number:3",
+        "status": "survived"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "retention-policy",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "number:1",
+        "status": "survived"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-cost-guideline",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "unknown-question",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "number:0",
+        "status": "survived"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "drop_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "repeat_tool:0",
+        "status": "caught"
+      },
+      {
+        "case": "docs-agent-patterns",
+        "mutation": "extra_tool:0",
+        "status": "caught"
+      }
+    ]
+  }
+}

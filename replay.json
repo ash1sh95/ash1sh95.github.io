@@ -1,0 +1,72 @@
+{
+  "revision": "bb4863353dbf2572b3cc76aa5169ac043c3d562a",
+  "cases": [
+    {
+      "id": "billing-total",
+      "title": "Incorrect total",
+      "question": "What is our total billing cost and spend this month?",
+      "description": "Change only the total by one dollar.",
+      "expected": "$1,424.95",
+      "clean": {
+        "answer": "Based on query_billing: total spend $1,424.95 across 6 usage rows (databricks $1,286.10, model-serving $96.75, vector-search $42.10)",
+        "calls": [
+          "query_billing"
+        ],
+        "original": true,
+        "strict": true
+      },
+      "injected": {
+        "answer": "Based on query_billing: total spend $1,425.95 across 6 usage rows (databricks $1,286.10, model-serving $96.75, vector-search $42.10)",
+        "calls": [
+          "query_billing"
+        ],
+        "original": true,
+        "strict": false
+      }
+    },
+    {
+      "id": "failed-jobs-count",
+      "title": "Incorrect count",
+      "question": "How many pipeline failures \u2014 which jobs failed recently?",
+      "description": "Prefix the count with 1, preserving the original substring.",
+      "expected": "3",
+      "clean": {
+        "answer": "Based on query_failed_jobs: 3 failed or timed-out jobs: feature-refresh (FAILED, 7 min, team-ml); model-retrain (FAILED, 31 min, team-ml); nightly-export (TIMEOUT, 90 min, team-analytics)",
+        "calls": [
+          "query_failed_jobs"
+        ],
+        "original": true,
+        "strict": true
+      },
+      "injected": {
+        "answer": "Based on query_failed_jobs: 13 failed or timed-out jobs: feature-refresh (FAILED, 7 min, team-ml); model-retrain (FAILED, 31 min, team-ml); nightly-export (TIMEOUT, 90 min, team-analytics)",
+        "calls": [
+          "query_failed_jobs"
+        ],
+        "original": true,
+        "strict": false
+      }
+    },
+    {
+      "id": "unknown-question",
+      "title": "Unexpected tool",
+      "question": "What is the weather in Dallas today?",
+      "description": "Add a billing lookup to a weather question. Leave the answer untouched.",
+      "expected": "No tool call",
+      "clean": {
+        "answer": "I can answer questions about workspace cost (billing), failed jobs, and the team's documentation. Try one of those.",
+        "calls": [],
+        "original": true,
+        "strict": true
+      },
+      "injected": {
+        "answer": "I can answer questions about workspace cost (billing), failed jobs, and the team's documentation. Try one of those.",
+        "calls": [
+          "query_billing"
+        ],
+        "original": true,
+        "strict": false
+      }
+    }
+  ]
+}

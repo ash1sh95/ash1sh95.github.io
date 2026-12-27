@@ -142,14 +142,14 @@
                 /></svg
               >Dallas, TX <span>·</span> <time id="clock"></time>
             </div>
-            <h1>Ashish <br />Arun<span class="orange">.</span></h1>
+            <h1>Ashish Arun<span class="orange">.</span></h1>
             <div class="role">
-              Technical Principal, <span>Data &amp; AI Enablement</span>
+              Technical Principal, Data &amp; AI Enablement
             </div>
             <p>
               I build AI agents on Databricks at
-              <strong>GM Financial</strong> and design the controls that decide
-              when they can act.
+              <strong>GM Financial</strong> and design the rules that govern
+              their actions.
             </p>
             <div class="social">
               <a class="btn" href="./work.html"
@@ -160,26 +160,13 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.8"
+                  stroke-width="1.7"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
                   <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
-              ><a href="./resume.html"
-                ><svg
-                  class="ico"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5" />
-                </svg>
-                Résumé</a
-              >
+              ><a href="./resume.html">Résumé ↗</a
+              ><a href="https://github.com/ash1sh95">GitHub ↗</a>
             </div>
           </div>
           <figure class="portrait">
@@ -231,107 +218,242 @@
           </figure>
         </div>
       </section>
-      <section class="bottom split" id="work">
-        <div>
-          <div class="kicker">Featured work · GM Financial</div>
-          <h2>40% less time to launch.</h2>
-          <p>
-            Three product teams used my shared framework for model evaluation,
-            security and infrastructure to bring AI features to market sooner.
-          </p>
-          <a class="next" href="./platform.html"
-            >Read the case study
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-          ></a>
+      <section
+        class="deck compact"
+        id="work"
+        aria-label="Project carousel"
+        aria-roledescription="carousel"
+        tabindex="0"
+      >
+        <div class="deckhead">
+          <h2>Selected work<span class="orange">.</span></h2>
+          <div class="controls">
+            <output aria-live="polite">01 / 05</output
+            ><button aria-label="Previous project" data-step="-1">
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg></button
+            ><button aria-label="Next project" data-step="1">
+              <svg
+                class="ico"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <svg
-          class="stack"
-          viewBox="0 0 560 410"
-          role="img"
-          aria-label="Three layers of an AI platform connected by data paths"
-        >
-          <defs>
-            <pattern
-              id="grid"
-              width="16"
-              height="16"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="8" cy="8" r="1.4" fill="#c4c1b9" />
-            </pattern>
-          </defs>
-          <rect width="560" height="410" fill="url(#grid)" />
-          <g
+        <div class="rail">
+          <article
+            class="project mutant"
+            aria-label="1 of 5: EvalMutant"
+            data-index="0"
+          >
+            <a
+              class="artlink"
+              href="./evaluation.html#study"
+              aria-label="Explore results"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/mutant.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3>
+                <a href="./evaluation.html#study"
+                  >EvalMutant<svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </h3>
+              <div class="sub">47 controlled changes · Python</div>
+            </div>
+          </article>
+          <article
+            class="project gate"
+            aria-label="2 of 5: Agent Control Plane"
+            data-index="1"
+          >
+            <a
+              class="artlink"
+              href="./lab.html"
+              aria-label="Try the gate"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/gate.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3>
+                <a href="./lab.html"
+                  >Agent Control Plane<svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </h3>
+              <div class="sub">17 policy cases · Python</div>
+            </div>
+          </article>
+          <article
+            class="project unity"
+            aria-label="3 of 5: Unity Catalog"
+            data-index="2"
+          >
+            <a
+              class="artlink"
+              href="./open-source.html"
+              aria-label="Inspect the fixes"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/unity.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3>
+                <a href="./open-source.html"
+                  >Unity Catalog<svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </h3>
+              <div class="sub">5 merged fixes · Open source</div>
+            </div>
+          </article>
+          <article
+            class="project framework"
+            aria-label="4 of 5: GenAI Framework"
+            data-index="3"
+          >
+            <a
+              class="artlink"
+              href="./platform.html"
+              aria-label="Read the case study"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/framework.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3>
+                <a href="./platform.html"
+                  >GenAI Framework<svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </h3>
+              <div class="sub">40% less time to launch · GM Financial</div>
+            </div>
+          </article>
+          <article
+            class="project kit"
+            aria-label="5 of 5: Databricks Agent Kit"
+            data-index="4"
+          >
+            <a
+              class="artlink"
+              href="./evaluation.html#examples"
+              aria-label="Replay the tests"
+              tabindex="-1"
+              ><img
+                draggable="false"
+                src="./showcase/kit.webp"
+                alt=""
+                width="1100"
+                height="825"
+            /></a>
+            <div class="caption">
+              <h3>
+                <a href="./evaluation.html#examples"
+                  >Databricks Agent Kit<svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </h3>
+              <div class="sub">Offline evaluation · MLflow</div>
+            </div>
+          </article>
+        </div>
+        <a class="next" href="./work.html"
+          >View project gallery
+          <svg
+            class="ico"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
             fill="none"
-            stroke="#252621"
-            stroke-width="2"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path
-              d="M12 78l104 52v84l102 51m-202-2 102 51 73-36m192-88 87-44V90l76-38M340 304l96 48 85-43"
-            />
-            <g transform="translate(0 126)">
-              <path fill="#393b36" d="M105 125v22l175 87 175-87v-22" />
-              <path fill="#1f211e" d="M105 125l175-87 175 87-175 87z" />
-              <path d="M280 212v22" />
-              <path stroke="white" d="M302 211l36-18m8-4 5-2" />
-            </g>
-            <g transform="translate(0 64)">
-              <path fill="#deded7" d="M105 125v22l175 87 175-87v-22" />
-              <path fill="#f9f8f4" d="M105 125l175-87 175 87-175 87z" />
-              <path d="M280 212v22" />
-              <path stroke="#1b1c19" d="M302 211l36-18m8-4 5-2" />
-            </g>
-            <g transform="translate(0 2)">
-              <path fill="#e44b17" d="M105 125v22l175 87 175-87v-22" />
-              <path fill="#ff612b" d="M105 125l175-87 175 87-175 87z" />
-              <path d="M280 212v22" />
-              <path stroke="#1b1c19" d="M302 211l36-18m8-4 5-2" />
-            </g>
-            <path
-              stroke="#fff"
-              stroke-width="7"
-              d="M235 122l45-22 45 22-45 22zM235 135l45 22 45-22M235 148l45 22 45-22"
-            />
-            <circle cx="12" cy="78" r="7" fill="#ff612b" />
-            <circle cx="16" cy="263" r="7" fill="#ff612b" />
-            <circle cx="546" cy="52" r="7" fill="#ff612b" />
-            <circle cx="521" cy="309" r="7" fill="#ff612b" />
-          </g>
-        </svg>
-      </section>
-      <section class="block">
-        <h2>A bug worth tracing</h2>
-        <div>
-          <p class="lead">
-            How does a one-hour lookback turn into 47 hours? I followed the
-            value from Python to SQL and fixed the conversion in Unity Catalog.
-          </p>
-          <a class="next" href="open-source.html"
-            >Explore the five fixes
-            <svg
-              class="ico"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-          ></a>
-        </div>
+            <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+        ></a>
       </section>
     </main>
     <footer id="contact">
