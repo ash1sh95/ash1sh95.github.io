@@ -910,3 +910,51 @@ summary code {
     transition: none !important;
   }
 }
+
+/* Architecture drawing */
+.drawing { border-top: 1px solid var(--rule); padding: 72px 0 96px; }
+.drawing .dd-head { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: start; margin-bottom: 44px; }
+.sheet { border: 1.5px solid var(--ink); border-radius: 16px; background: #fdfcf9; overflow: hidden; }
+.dd-top { display: grid; grid-template-columns: 560px 1fr; height: 612px; padding-top: 24px; }
+.dd-main { width: 560px; height: 570px; }
+.dd-q { display: grid; grid-template-rows: repeat(3, 190px); padding-right: 32px; }
+.dd-q article { position: relative; padding: 18px 0 0 42px; border: 0; margin: 0; }
+.dd-q h3 { font: 700 23px/1.25 Manrope, sans-serif; letter-spacing: -.03em; margin: 0 0 8px; }
+.dd-q p { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 46ch; margin: 0; text-wrap: pretty; }
+.nb { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1.2px solid var(--ink); font: 13px/1 Helvetica, Arial, sans-serif; color: var(--ink); }
+.dd-q .nb { position: absolute; left: 4px; top: 20px; }
+.dd-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+.dd-row figure { margin: 0; padding: 24px 22px 22px; }
+.dd-row figure + figure { border-left: 1px solid var(--ink); }
+.dd-row svg { display: block; width: 100%; }
+.dd-row figcaption { display: grid; grid-template-columns: 24px 1fr; gap: 12px; margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.sheet svg text { font: 13px Helvetica, Arial, sans-serif; fill: var(--ink); }
+.sheet svg .k { paint-order: stroke; stroke: #fdfcf9; stroke-width: 8px; stroke-linejoin: round; }
+.sheet .o { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; fill: none; }
+.sheet .t { stroke: var(--ink); stroke-width: .9; fill: none; }
+.sheet .w, .sheet ellipse { fill: #fdfcf9; }
+.sheet .face { fill: #fdfcf9; } .sheet .side { fill: #e4e3dc; }
+.sheet .h { fill: url(#dd-h); }
+.sheet .c { stroke: #777970; stroke-width: .9; stroke-dasharray: 14 4 2 4; fill: none; }
+.sheet .l { stroke: var(--ink); stroke-width: .8; fill: none; }
+.sheet .dash { stroke-dasharray: 4 3; }
+.sheet .dot { fill: var(--ink); }
+.sheet .bad { fill: #fbd3c3; stroke: #c23a0b; stroke-width: 1.5; }
+.sheet .l.r { stroke: #c23a0b; stroke-width: 1.2; } .sheet .dot.r { fill: #c23a0b; }
+.sheet .stop { stroke: #c23a0b; stroke-width: 5; }
+.sheet svg .rt { fill: #ad350d; font-weight: 700; }
+@media (max-width: 1080px) {
+  .drawing { padding: 48px 0 64px; }
+  .drawing .dd-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+  .dd-top { display: block; height: auto; padding: 16px 0 0; }
+  .dd-main { display: block; width: 100%; height: auto; max-width: 520px; margin: auto; }
+  .dd-main .lead { display: none; }
+  .dd-main .dot, .dd-dim { display: none; }
+  .dd-q { display: block; padding: 4px 20px 12px; }
+  .dd-q article { padding: 20px 0 20px 42px; }
+  .dd-q .nb { top: 22px; left: 0; }
+}
+@media (max-width: 760px) {
+  .dd-row { grid-template-columns: 1fr; }
+  .dd-row figure + figure { border-left: 0; border-top: 1px solid var(--ink); }
+}
